@@ -19,7 +19,9 @@ npm install
 npm run dev
 ```
 
-Abra http://localhost:3000. Sem `DATABASE_URL`, os dados ficam em `.data/` (Postgres local). Para usar a Neon localmente: `vercel env pull .env.local`.
+Abra http://localhost:3000. Sem `DATABASE_URL`, os dados ficam em `.data/` (Postgres local, PGlite).
+
+Não use o banco de produção para testes. Para testar com a Neon, crie uma branch do banco no painel da Neon e coloque a URL dela em `.env.local` (`DATABASE_URL=...`). Esse arquivo nunca vai para o Git.
 
 ## Páginas
 
@@ -62,8 +64,19 @@ Banner de cookies (LGPD) com "Só essenciais" / "Aceitar todos". O Vercel Web An
 
 ## Deploy
 
-```powershell
-vercel deploy --prod
-```
+O projeto da Vercel está ligado a este repositório:
 
-O build (`node scripts/build.mjs`) e as rotas estão em `vercel.json`. As tabelas são criadas na primeira requisição.
+- **push na branch `main`** → publica em produção automaticamente;
+- **pull request ou outra branch** → gera uma URL de preview.
+
+O build (`node scripts/build.mjs`) e as rotas estão em `vercel.json`. As tabelas e as regras de RLS são criadas sozinhas na primeira requisição a um banco vazio.
+
+### Variáveis de ambiente (Vercel → Settings → Environment Variables)
+
+| Variável | Onde | Observação |
+|---|---|---|
+| `DATABASE_URL` | Production, Preview | URL do Neon com `-pooler`. Guardada como **sensível** (não pode ser lida de volta). |
+| `SITE_URL` | opcional | Domínio próprio, quando houver. |
+| `ALLOW_SIGNUP` | opcional | `false` fecha novos cadastros. |
+
+Para trocar a senha do banco: gere uma nova no painel da Neon (Roles → `neondb_owner` → Reset password), edite `DATABASE_URL` na Vercel e faça um novo deploy.
