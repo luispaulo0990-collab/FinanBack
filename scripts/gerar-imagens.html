@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Gerador de imagens</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+</head><body>
+<p>Gera os PNGs (ícones e Open Graph). Usado só no desenvolvimento.</p>
+<script>
+function icone(tam) {
+  const c = document.createElement('canvas'); c.width = c.height = tam; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, tam, tam); g.addColorStop(0, '#1d5fd1'); g.addColorStop(1, '#12a37f');
+  const r = tam * 0.28; x.fillStyle = g; x.beginPath(); x.roundRect(0, 0, tam, tam, r); x.fill();
+  x.strokeStyle = '#fff'; x.lineWidth = tam * 0.095; x.lineCap = 'round'; x.lineJoin = 'round';
+  const p = v => v / 32 * tam;
+  x.beginPath(); x.moveTo(p(7), p(23)); x.lineTo(p(13), p(15)); x.lineTo(p(18), p(19)); x.lineTo(p(25), p(9)); x.stroke();
+  return c.toDataURL('image/png');
+}
+function iconeMaskable(tam) { // fundo cheio, desenho dentro da área segura (80%)
+  const c = document.createElement('canvas'); c.width = c.height = tam; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, tam, tam); g.addColorStop(0, '#1d5fd1'); g.addColorStop(1, '#12a37f');
+  x.fillStyle = g; x.fillRect(0, 0, tam, tam);
+  x.strokeStyle = '#fff'; x.lineWidth = tam * 0.07; x.lineCap = 'round'; x.lineJoin = 'round';
+  const p = v => tam * 0.2 + v / 32 * tam * 0.6;
+  x.beginPath(); x.moveTo(p(5), p(24)); x.lineTo(p(13), p(14)); x.lineTo(p(19), p(19)); x.lineTo(p(27), p(8)); x.stroke();
+  return c.toDataURL('image/png');
+}
+function rr(x, X, Y, W, H, R, fill) { x.fillStyle = fill; x.beginPath(); x.roundRect(X, Y, W, H, R); x.fill(); }
+function og() {
+  const W = 1200, H = 630, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0e2338'); g.addColorStop(.55, '#123a6b'); g.addColorStop(1, '#14957a');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(255,255,255,.05)'; x.lineWidth = 60; x.beginPath(); x.arc(W - 80, 40, 220, 0, Math.PI * 2); x.stroke();
+  // marca
+  const img = new Image();
+  x.drawImage(Object.assign(document.createElement('canvas'), {}), 0, 0);
+  const ic = document.createElement('canvas'); ic.width = ic.height = 56;
+  x.save(); x.translate(72, 64);
+  const gg = x.createLinearGradient(0, 0, 56, 56); gg.addColorStop(0, '#1d5fd1'); gg.addColorStop(1, '#12a37f');
+  rr(x, 0, 0, 56, 56, 16, gg);
+  x.strokeStyle = '#fff'; x.lineWidth = 5.5; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(12, 40); x.lineTo(23, 26); x.lineTo(31, 33); x.lineTo(44, 16); x.stroke(); x.restore();
+  x.fillStyle = '#fff'; x.font = '600 30px Sora'; x.fillText('Controle', 144, 103);
+  x.fillStyle = '#5fd6b5'; x.fillText('Pessoal', 144 + x.measureText('Controle ').width, 103);
+  // título
+  x.fillStyle = '#fff'; x.font = '700 62px Sora';
+  ['Saiba quanto você', 'pode gastar este mês'].forEach((l, i) => x.fillText(l, 72, 238 + i * 76));
+  x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '400 26px Inter';
+  x.fillText('Projeção mensal · cartões e faturas · extrato importado', 72, 412);
+  // cartão de destaque
+  x.save(); x.shadowColor = 'rgba(0,0,0,.3)'; x.shadowBlur = 40; x.shadowOffsetY = 16;
+  rr(x, 72, 462, 520, 112, 20, '#ffffff'); x.restore();
+  x.fillStyle = '#6b7686'; x.font = '500 20px Inter'; x.fillText('Disponível para gastar', 100, 504);
+  x.fillStyle = '#12a37f'; x.font = '700 40px Sora'; x.fillText('R$ 2.684,50', 100, 552);
+  rr(x, 420, 494, 148, 34, 17, '#e3f6f0'); x.fillStyle = '#0e8a6b'; x.font = '600 17px Inter'; x.fillText('no ritmo certo', 436, 517);
+  // mini gráfico
+  const base = 560, bx = 760; const vals = [.55, .7, .62, .8, .74, .92];
+  vals.forEach((v, i) => { rr(x, bx + i * 58, base - v * 300, 22, v * 300, 6, '#12a37f'); rr(x, bx + i * 58 + 26, base - v * 220, 22, v * 220, 6, 'rgba(255,255,255,.55)'); });
+  return c.toDataURL('image/png');
+}
+window.gerar = async () => { await document.fonts.ready; await document.fonts.load('700 62px Sora'); await document.fonts.load('400 26px Inter');
+  return { 'favicon-16.png': icone(16), 'favicon-32.png': icone(32), 'favicon-48.png': icone(48), 'apple-touch-icon.png': iconeMaskable(180), 'icon-192.png': icone(192), 'icon-512.png': iconeMaskable(512), 'img/og-image.png': og() }; };
+</script>
+</body></html>

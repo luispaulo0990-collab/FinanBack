@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<title>Criar conta grátis · Controle Pessoal</title>
+<meta name="description" content="Crie sua conta grátis no Controle Pessoal e descubra em minutos quanto você pode gastar no mês, com cartões, faturas e importação de extrato.">
+<meta property="og:title" content="Criar conta grátis · Controle Pessoal">
+<meta property="og:description" content="Organize suas finanças em minutos: projeção mensal, cartões, faturas e extrato importado.">
+<!-- @include og.html -->
+<!-- @include head.html -->
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!-- @include icones.html -->
+<!-- @include header-site.html -->
+<main id="conteudo" class="auth" style="padding:0;max-width:none">
+  <aside class="lado" aria-label="O que você ganha">
+    <h2>Clareza sobre o seu dinheiro, todo mês.</h2>
+    <ul>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quanto você pode gastar hoje, calculado na hora</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Faturas e parcelas organizadas por cartão</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Extrato importado e categorizado sozinho</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Grátis, sem pedir dados bancários</li>
+    </ul>
+  </aside>
+  <div class="form-lado">
+    <form id="formCriar" novalidate>
+      <h1>Criar conta grátis</h1>
+      <p class="sub">Leva menos de um minuto.</p>
+      <div class="err" id="erro" role="alert" hidden></div>
+      <div class="field"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" required maxlength="80"></div>
+      <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="senha">Senha</label>
+        <div class="senha-wrap"><input id="senha" name="senha" type="password" autocomplete="new-password" required minlength="8" aria-describedby="senhaDica"><button type="button" data-ver-senha="senha" aria-label="Mostrar senha">Mostrar</button></div>
+        <div class="forca" aria-hidden="true"><span id="forca"></span></div>
+        <small id="senhaDica">Pelo menos 8 caracteres, com letras e números.</small>
+      </div>
+      <label class="aceite"><input type="checkbox" id="aceite" required> <span>Li e aceito os <a href="/termos" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+      <button class="btn primary" type="submit">Criar minha conta</button>
+      <p class="alt">Já tem conta? <a href="/entrar">Entrar</a></p>
+    </form>
+  </div>
+</main>
+<!-- @include cookies.html -->
+<script src="/auth.js" defer></script>
+</body>
+</html>

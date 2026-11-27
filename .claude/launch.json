@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "controle-pessoal", "runtimeExecutable": "node", "runtimeArgs": ["scripts/dev-server.mjs"], "port": 3000 }
+  ]
+}

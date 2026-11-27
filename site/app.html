@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<title>Meu painel · Controle Pessoal</title>
+<meta name="description" content="Seu painel financeiro: quanto você pode gastar no mês, lançamentos, cartões e faturas, gastos fixos e metas.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Meu painel · Controle Pessoal">
+<meta property="og:description" content="Seu painel financeiro com projeção mensal, cartões e faturas.">
+<!-- @include og.html -->
+<!-- @include head.html -->
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16" cy="14" r="1.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5h5v5h-5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17.5v.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 11v6M12 7v.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/></symbol>
+</svg>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Tela de carregamento (skeleton) -->
+<div id="loading" aria-busy="true" aria-label="Carregando seu painel">
+  <div class="skel-bar"></div>
+  <div class="skel-page">
+    <div class="skel-head"><div><div class="skel" style="width:120px;height:14px"></div><div class="skel" style="width:260px;height:30px;margin-top:10px"></div></div><div class="skel" style="width:180px;height:42px"></div></div>
+    <div class="skel-kpis"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <div class="skel-g2"><div class="skel"></div><div class="skel"></div></div>
+  </div>
+</div>
+
+<div id="app" hidden>
+<header class="app"><div class="in">
+  <a class="marca" href="/app" aria-label="Controle Pessoal, painel" style="text-decoration:none"><span class="sq" aria-hidden="true"><svg><use href="#i-chart"/></svg></span><span class="t">Controle <em>Pessoal</em></span></a>
+  <nav aria-label="Seções do app">
+    <button data-tab="resumo" class="on">Resumo</button>
+    <button data-tab="lancamentos">Lançamentos</button>
+    <button data-tab="cartoes">Cartões</button>
+    <button data-tab="fixos">Fixos</button>
+    <button data-tab="config">Metas</button>
+    <button data-tab="admin" id="tabAdmin" hidden>Logs</button>
+  </nav>
+  <div class="mes">
+    <button class="btn inverse" id="prevMonth" aria-label="Mês anterior"><svg><use href="#i-left"/></svg></button>
+    <strong id="monthLabel"></strong>
+    <button class="btn inverse" id="nextMonth" aria-label="Próximo mês"><svg><use href="#i-right"/></svg></button>
+    <button class="btn inverse sair" id="sairBtn" title="Sair da conta">Sair</button>
+  </div>
+</div></header>
+
+<main id="conteudo">
+
+<!-- RESUMO -->
+<section id="tab-resumo">
+  <div class="page-head">
+    <div><div class="eyebrow" data-mes></div><h1>Resumo do mês</h1></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn secondary" id="todayMonth">Ir para o mês atual</button>
+      <button class="btn primary" data-open="lanc"><svg><use href="#i-plus"/></svg>Novo lançamento</button>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="card kpi main">
+      <div class="ring" id="ring"></div>
+      <div style="min-width:0">
+        <div class="l">Disponível para gastar</div>
+        <div class="v" id="kRestante"></div>
+        <div class="h" id="kPorDia"></div>
+      </div>
+    </div>
+    <div class="card kpi">
+      <div class="l"><i style="background:var(--green-soft);color:var(--green)"><svg><use href="#i-up"/></svg></i>Receitas</div>
+      <div class="v" id="kReceitas"></div><div class="h" id="kReceitasSub"></div>
+    </div>
+    <div class="card kpi">
+      <div class="l"><i style="background:var(--primary-soft);color:var(--primary)"><svg><use href="#i-repeat"/></svg></i>Gastos fixos</div>
+      <div class="v" id="kFixos"></div><div class="h" id="kFixosSub"></div>
+    </div>
+    <div class="card kpi">
+      <div class="l"><i style="background:#e6f4f8;color:#0e8fb3"><svg><use href="#i-card"/></svg></i>Faturas de cartão</div>
+      <div class="v" id="kCartao"></div><div class="h" id="kCartaoSub"></div>
+    </div>
+    <div class="card kpi">
+      <div class="l"><i style="background:var(--ink-100);color:var(--ink-700)"><svg><use href="#i-cart"/></svg></i>Variáveis à vista</div>
+      <div class="v" id="kVariaveis"></div><div class="h" id="kVariaveisSub"></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card pad">
+      <div class="card-h"><h2>Como chegamos nesse valor</h2></div>
+      <div class="flow" id="formula"></div>
+      <div class="meter">
+        <div class="row"><span>Uso do limite de gastos à vista</span><b id="usoPct"></b></div>
+        <div class="bar" id="usoBar"><span></span></div>
+      </div>
+    </div>
+    <div class="card pad">
+      <div class="card-h"><h2>Dicas e alertas</h2><small id="tipsCount"></small></div>
+      <div class="alerts" id="tips"></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card pad">
+      <div class="card-h"><h2>Para onde foi o dinheiro</h2><small>fixos, faturas e à vista</small></div>
+      <div class="cats" id="catList"></div>
+    </div>
+    <div class="card pad chart">
+      <div class="card-h"><h2>Últimos 6 meses</h2></div>
+      <div id="chart"></div>
+      <div class="legend"><span><i style="background:var(--green)"></i>Receitas</span><span><i style="background:var(--primary)"></i>Despesas</span></div>
+    </div>
+  </div>
+
+  <div class="card pad" style="margin-top:16px">
+    <div class="card-h"><h2>Projeção dos próximos 6 meses</h2><small>fixos, parcelas já assumidas e média dos seus gastos</small></div>
+    <div class="sheet"><table id="projTable"></table></div>
+  </div>
+</section>
+
+<!-- LANÇAMENTOS -->
+<section id="tab-lancamentos" hidden>
+  <div class="page-head">
+    <div><div class="eyebrow" data-mes></div><h1>Lançamentos</h1><p>Gastos à vista (débito, Pix, dinheiro) e receitas avulsas. Compras no crédito ficam em Cartões.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn secondary" data-open="importar" data-destino="conta"><svg><use href="#i-upload"/></svg>Importar extrato</button>
+      <button class="btn primary" data-open="lanc"><svg><use href="#i-plus"/></svg>Novo lançamento</button>
+    </div>
+  </div>
+  <div class="card pad">
+    <div class="toolbar">
+      <div class="segmentos" id="segLanc">
+        <button data-f="" class="on">Todos <small id="cTodos">0</small></button>
+        <button data-f="despesa">Despesas <small id="cDesp">0</small></button>
+        <button data-f="receita">Receitas <small id="cRec">0</small></button>
+      </div>
+      <select class="sel" id="filtroCat" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select>
+    </div>
+    <div class="tbl-wrap"><table class="list" id="lancTable"></table></div>
+  </div>
+</section>
+
+<!-- CARTÕES -->
+<section id="tab-cartoes" hidden>
+  <div class="page-head">
+    <div><div class="eyebrow">Fatura com vencimento em <span data-mes></span></div><h1>Cartões de crédito</h1></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn secondary" data-open="cartao"><svg><use href="#i-card"/></svg>Novo cartão</button>
+      <button class="btn secondary" data-open="importar" data-destino="cartao" id="btnImpFatura"><svg><use href="#i-upload"/></svg>Importar fatura</button>
+      <button class="btn primary" data-open="compra" id="btnNovaCompra"><svg><use href="#i-plus"/></svg>Nova compra</button>
+    </div>
+  </div>
+  <div id="cartoesVazio"></div>
+  <div id="cartoesConteudo">
+    <div class="segmentos" id="segCartoes" style="margin-bottom:16px"></div>
+    <div class="cartoes-top">
+      <div class="plastico" id="plastico"></div>
+      <div style="display:grid;gap:16px;min-width:0">
+        <div class="fat-kpis" id="fatKpis"></div>
+        <div class="card pad" style="padding-block:14px">
+          <div class="card-h" style="margin-bottom:8px"><h2 style="font-size:16px">Próximas faturas</h2><small>clique para ver o detalhe</small></div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:16px">
+      <div class="card-h"><h2 id="fatTitulo">Fatura</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap" id="fatAcoes"></div></div>
+      <div class="tbl-wrap"><table class="list" id="fatTable"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- FIXOS -->
+<section id="tab-fixos" hidden>
+  <div class="page-head">
+    <div><div class="eyebrow" data-mes></div><h1>Fixos e recorrentes</h1><p>Salário, aluguel, contas, assinaturas. Entram sozinhos em todos os meses do período.</p></div>
+    <button class="btn primary" data-open="rec"><svg><use href="#i-plus"/></svg>Novo recorrente</button>
+  </div>
+  <div class="card pad">
+    <div class="toolbar">
+      <div class="segmentos" id="segRec">
+        <button data-v="mes" class="on">Deste mês <small id="cRecMes">0</small></button>
+        <button data-v="todos">Todos cadastrados <small id="cRecAll">0</small></button>
+      </div>
+      <span class="hint" id="recHint">Clique no status para marcar como pago ou recebido.</span>
+    </div>
+    <div class="tbl-wrap"><table class="list" id="recTable"></table></div>
+  </div>
+</section>
+
+<!-- CONFIG -->
+<section id="tab-config" hidden>
+  <div class="page-head">
+    <div><div class="eyebrow">Configurações</div><h1>Metas e orçamento</h1><p>Defina quanto quer guardar e, se quiser, um limite por categoria.</p></div>
+  </div>
+  <div class="grid g2">
+    <form class="card pad" id="formMeta">
+      <div class="card-h"><h2>Meta de poupança</h2></div>
+      <p class="hint" style="margin-bottom:16px">Esse valor é separado antes de calcular quanto você pode gastar no mês.</p>
+      <div class="form-grid">
+        <div class="field"><label for="metaPct">% da renda</label><input id="metaPct" name="pct" type="number" min="0" max="100" step="1"></div>
+        <div class="field"><label for="metaFixo">ou valor fixo</label><div class="money"><span>R$</span><input id="metaFixo" name="fixo" inputmode="decimal" placeholder="opcional"></div></div>
+        <small class="hint full">Se preencher o valor fixo, ele substitui a porcentagem.</small>
+      </div>
+      <div style="margin-top:16px"><button class="btn primary" type="submit">Salvar meta</button></div>
+    </form>
+    <div class="card pad">
+      <div class="card-h"><h2>Categorias</h2></div>
+      <form id="formCat" style="display:flex;gap:8px;align-items:flex-end">
+        <div class="field" style="flex:1"><label for="catNome">Nova categoria</label><input id="catNome" name="nome" required placeholder="Ex.: Pets"></div>
+        <button class="btn secondary" type="submit">Adicionar</button>
+      </form>
+      <div class="chips" id="catChips" style="margin-top:16px"></div>
+    </div>
+  </div>
+
+  <div class="card pad" style="margin-top:16px">
+    <div class="card-h"><h2>Limite mensal por categoria</h2><small>soma gastos à vista e parcelas do cartão no mês · em branco = sem limite</small></div>
+    <div class="tbl-wrap"><table class="list" id="orcTable"></table></div>
+    <div style="margin-top:16px"><button class="btn primary" id="saveOrc">Salvar limites</button></div>
+  </div>
+
+  <div class="card pad" style="margin-top:16px">
+    <div class="card-h"><h2>Categorização automática</h2><small>regras que o app aprendeu quando você corrigiu uma categoria</small></div>
+    <div id="regras"></div>
+  </div>
+
+  <div class="card pad" style="margin-top:16px">
+    <div class="card-h"><h2>Backup dos dados</h2></div>
+    <p class="hint" style="margin-bottom:16px">Seus dados ficam no banco. Exporte uma cópia de vez em quando, ou importe o backup da versão antiga (arquivo .json).</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn secondary" id="exportBtn">Exportar backup (.json)</button>
+      <label class="btn secondary">Importar backup<input type="file" id="importFile" accept=".json" hidden></label>
+      <button class="btn secondary" id="exportCsv">Exportar mês (.csv)</button>
+      <button class="btn ghost" id="resetBtn" style="color:var(--error)">Zerar meus dados</button>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <form class="card pad" id="formSenha">
+      <div class="card-h"><h2>Minha conta</h2><small id="contaEmail"></small></div>
+      <div class="form-grid">
+        <div class="field full"><label for="senhaAtual">Senha atual</label><input id="senhaAtual" name="atual" type="password" autocomplete="current-password" required></div>
+        <div class="field full"><label for="senhaNova">Nova senha</label><input id="senhaNova" name="nova" type="password" autocomplete="new-password" required minlength="8"><small>Pelo menos 8 caracteres, com letras e números. Você vai precisar entrar de novo.</small></div>
+      </div>
+      <div style="margin-top:16px"><button class="btn secondary" type="submit">Trocar senha</button></div>
+    </form>
+    <form class="card pad" id="formExcluir">
+      <div class="card-h"><h2>Excluir minha conta</h2></div>
+      <p class="hint" style="margin-bottom:14px">Apaga sua conta e todos os seus dados de forma definitiva. Exporte um backup antes, se quiser guardar uma cópia.</p>
+      <div class="field"><label for="senhaExcluir">Confirme com sua senha</label><input id="senhaExcluir" name="senha" type="password" autocomplete="current-password" required></div>
+      <div style="margin-top:16px"><button class="btn danger" type="submit">Excluir conta e dados</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="tab-admin" hidden>
+  <div class="page-head">
+    <div><div class="eyebrow">Administração</div><h1>Logs de erro</h1><p>Erros do servidor e do navegador dos últimos 90 dias. Também aparecem em Vercel → Logs.</p></div>
+    <button class="btn secondary" id="recarregarLogs">Atualizar</button>
+  </div>
+  <div class="fat-kpis" id="adminResumo" style="margin-bottom:16px"></div>
+  <div class="card pad"><div class="tbl-wrap"><table class="list" id="adminTabela"></table></div></div>
+</section>
+</main>
+<button class="btn primary fab" data-open="lanc" aria-label="Novo lançamento"><svg aria-hidden="true"><use href="#i-plus"/></svg>Lançar</button>
+</div>
+
+<!-- Modal: lançamento -->
+<dialog id="dlgLanc">
+  <form id="formLanc">
+    <div class="body">
+      <h3>Novo lançamento</h3>
+      <p class="lead">Gasto à vista (débito, Pix, dinheiro) ou receita avulsa.</p>
+      <div class="segmentos" id="segTipoLanc" style="margin-bottom:16px">
+        <button type="button" data-t="despesa" class="on">Despesa</button>
+        <button type="button" data-t="receita">Receita</button>
+      </div>
+      <input type="hidden" name="tipo" value="despesa">
+      <div class="form-grid">
+        <div class="field full"><label for="lDesc">Descrição</label><input id="lDesc" name="descricao" required placeholder="Ex.: Mercado"></div>
+        <div class="field"><label for="lValor">Valor</label><div class="money"><span>R$</span><input id="lValor" name="valor" required inputmode="decimal" placeholder="0,00"></div></div>
+        <div class="field"><label for="lData">Data</label><input id="lData" name="data" type="date" required></div>
+        <div class="field full"><label for="lCat">Categoria</label><select id="lCat" name="categoria"></select></div>
+      </div>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close>Cancelar</button>
+      <button type="submit" class="btn primary">Adicionar lançamento</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal: recorrente -->
+<dialog id="dlgRec">
+  <form id="formRec">
+    <div class="body">
+      <h3>Novo recorrente</h3>
+      <p class="lead">Para parcelas de boleto ou financiamento, informe o mês da última parcela.</p>
+      <div class="segmentos" id="segTipoRec" style="margin-bottom:16px">
+        <button type="button" data-t="despesa" class="on">Despesa fixa</button>
+        <button type="button" data-t="receita">Receita fixa</button>
+      </div>
+      <input type="hidden" name="tipo" value="despesa">
+      <div class="form-grid">
+        <div class="field full"><label for="rDesc">Descrição</label><input id="rDesc" name="descricao" required placeholder="Ex.: Aluguel"></div>
+        <div class="field"><label for="rValor">Valor mensal</label><div class="money"><span>R$</span><input id="rValor" name="valor" required inputmode="decimal" placeholder="0,00"></div></div>
+        <div class="field"><label for="rDia">Dia do vencimento</label><input id="rDia" name="dia" type="number" min="1" max="31" value="5"></div>
+        <div class="field full"><label for="rCat">Categoria</label><select id="rCat" name="categoria"></select></div>
+        <div class="field"><label for="rIni">Começa em</label><input id="rIni" name="inicio" type="month" required></div>
+        <div class="field"><label for="rFim">Termina em</label><input id="rFim" name="fim" type="month"><small>Vazio = sem data para acabar</small></div>
+      </div>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close>Cancelar</button>
+      <button type="submit" class="btn primary">Adicionar recorrente</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal: cartão -->
+<dialog id="dlgCartao">
+  <form id="formCartao">
+    <div class="body">
+      <h3 id="cartaoTitulo">Novo cartão</h3>
+      <p class="lead">Os dias de fechamento e vencimento definem em qual fatura cada compra cai.</p>
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <div class="field full"><label for="cNome">Nome do cartão</label><input id="cNome" name="nome" required placeholder="Ex.: Nubank, Itaú Visa"></div>
+        <div class="field full"><label for="cLimite">Limite</label><div class="money"><span>R$</span><input id="cLimite" name="limite" inputmode="decimal" placeholder="opcional"></div></div>
+        <div class="field"><label for="cFech">Dia de fechamento</label><input id="cFech" name="dia_fechamento" type="number" min="1" max="31" required value="1"></div>
+        <div class="field"><label for="cVenc">Dia de vencimento</label><input id="cVenc" name="dia_vencimento" type="number" min="1" max="31" required value="10"></div>
+      </div>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close>Cancelar</button>
+      <button type="submit" class="btn primary">Salvar cartão</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal: compra no cartão -->
+<dialog id="dlgCompra">
+  <form id="formCompra">
+    <div class="body">
+      <h3>Nova compra no cartão</h3>
+      <p class="lead">Compras parceladas são divididas automaticamente entre as próximas faturas.</p>
+      <div class="form-grid">
+        <div class="field full"><label for="kCartaoSel">Cartão</label><select id="kCartaoSel" name="cartao_id" required></select></div>
+        <div class="field full"><label for="kDesc">Descrição</label><input id="kDesc" name="descricao" required placeholder="Ex.: Geladeira"></div>
+        <div class="field"><label for="kValor">Valor total</label><div class="money"><span>R$</span><input id="kValor" name="valor_total" required inputmode="decimal" placeholder="0,00"></div></div>
+        <div class="field"><label for="kParc">Parcelas</label><select id="kParc" name="parcelas"></select></div>
+        <div class="field"><label for="kData">Data da compra</label><input id="kData" name="data" type="date" required></div>
+        <div class="field"><label for="kFat">Primeira fatura</label><input id="kFat" name="primeira_fatura" type="month" required><small id="kFatHint"></small></div>
+        <div class="field full"><label for="kCat">Categoria</label><select id="kCat" name="categoria"></select></div>
+      </div>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close>Cancelar</button>
+      <button type="submit" class="btn primary">Adicionar compra</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal: importação -->
+<dialog id="dlgImp" class="wide">
+  <div class="body">
+    <h3>Importar extrato</h3>
+    <p class="lead">Aceita arquivos <b>OFX</b> (recomendado, todo banco exporta) e <b>CSV</b>. O app sugere a categoria de cada linha e marca o que já foi importado.</p>
+    <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="field"><label for="impDestino">Para onde vão os itens</label><select id="impDestino"></select></div>
+      <div class="field" id="impFatField"><label for="impFatura">Fatura de</label><input id="impFatura" type="month"><small>mês de vencimento da fatura</small></div>
+    </div>
+    <label class="drop" id="impDrop" style="margin-top:14px">
+      <b id="impDropTxt">Clique para escolher o arquivo ou arraste aqui</b>
+      <small id="impDropSub">.ofx, .csv ou .txt</small>
+      <input type="file" id="impFile" accept=".ofx,.csv,.txt,.qfx" hidden>
+    </label>
+    <div id="impMapa"></div>
+    <div id="impPreview"></div>
+  </div>
+  <div class="foot">
+    <button type="button" class="btn ghost" data-close>Cancelar</button>
+    <button type="button" class="btn primary" id="impOk" disabled>Importar</button>
+  </div>
+</dialog>
+
+<!-- Modal: confirmação -->
+<dialog id="dlgConfirm">
+  <div class="body"><h3 id="cfTitle"></h3><p class="lead" id="cfText" style="margin-bottom:0"></p></div>
+  <div class="foot">
+    <button type="button" class="btn ghost" id="cfCancel">Cancelar</button>
+    <button type="button" class="btn danger" id="cfOk"></button>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- @include cookies.html -->
+<script src="/importar.js" defer></script>
+<script src="/app.js" defer></script>
+</body>
+</html>

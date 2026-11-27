@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<title>Entrar · Controle Pessoal</title>
+<meta name="description" content="Acesse sua conta do Controle Pessoal para ver quanto você pode gastar no mês, suas faturas e a projeção dos próximos meses.">
+<meta property="og:title" content="Entrar · Controle Pessoal">
+<meta property="og:description" content="Acesse sua conta e acompanhe suas finanças.">
+<!-- @include og.html -->
+<!-- @include head.html -->
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!-- @include icones.html -->
+<!-- @include header-site.html -->
+<main id="conteudo" class="auth" style="padding:0;max-width:none">
+  <aside class="lado" aria-label="Benefícios">
+    <h2>Bom ver você de volta.</h2>
+    <ul>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Veja quanto ainda pode gastar este mês</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Confira as faturas que estão chegando</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Importe o extrato mais recente em segundos</li>
+    </ul>
+  </aside>
+  <div class="form-lado">
+    <form id="formEntrar" novalidate>
+      <h1>Entrar</h1>
+      <p class="sub">Use o e-mail e a senha da sua conta.</p>
+      <div class="err" id="erro" role="alert" hidden></div>
+      <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="senha">Senha</label>
+        <div class="senha-wrap"><input id="senha" name="senha" type="password" autocomplete="current-password" required><button type="button" data-ver-senha="senha" aria-label="Mostrar senha">Mostrar</button></div>
+      </div>
+      <button class="btn primary" type="submit">Entrar</button>
+      <p class="alt">Ainda não tem conta? <a href="/criar-conta">Criar conta grátis</a></p>
+    </form>
+  </div>
+</main>
+<!-- @include cookies.html -->
+<script src="/auth.js" defer></script>
+</body>
+</html>
