@@ -16,7 +16,7 @@
 
 <main id="conteudo" style="padding:0;max-width:none;position:relative;z-index:2">
 
-  <section class="hero montagem" aria-labelledby="titulo-hero">
+  <section class="hero" aria-labelledby="titulo-hero">
     <div class="wrap">
       <div>
         <span class="selo-topo entra"><i aria-hidden="true"></i>Controle de gastos pessoais</span>
@@ -31,35 +31,35 @@
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sem pedir a senha do banco</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Seus dados exportáveis a qualquer hora</li>
         </ul>
-        <div class="dica-rolar" aria-hidden="true"><span></span>Role a página para montar o painel</div>
+        <div class="dica-toque" aria-hidden="true"><span></span>Clique nos cartões ao lado</div>
       </div>
 
-      <div class="palco entra d2" data-montar role="img" aria-label="Prévia do app: disponível para gastar R$ 2.371,72, cerca de R$ 79 por dia; meta de combustível com R$ 840 de R$ 1.100; objetivo iPhone 16 Pro com R$ 912 por mês até agosto de 2027.">
-        <div class="moldura principal peca" data-dx="0" data-dy="90" data-r="-7" data-s=".9" data-base-r="-1.5" aria-hidden="true"><div class="nucleo">
-          <div class="app-topo peca" data-dx="40" data-dy="-120" data-r="4"><i></i><i></i><i></i></div>
+      <div class="palco entra d2" data-palco role="img" aria-label="Prévia do app: disponível para gastar R$ 2.371,72, cerca de R$ 79 por dia; meta de combustível com R$ 840 de R$ 1.100; objetivo iPhone 16 Pro com R$ 912 por mês até agosto de 2027.">
+        <div class="moldura principal peca" aria-hidden="true"><div class="nucleo">
+          <div class="app-topo peca"><i></i><i></i><i></i></div>
           <div class="app-corpo">
-            <div class="disp peca" data-dx="-50" data-dy="-160" data-r="-9" data-s="1.06"><small>Disponível para gastar</small><b>R$ 2.371,72</b><span>Cerca de R$ 79 por dia até o fim do mês</span></div>
+            <div class="disp peca"><small>Disponível para gastar</small><b data-valor="2371.72">R$ 2.371,72</b><span>Cerca de R$ 79 por dia até o fim do mês</span></div>
             <div class="minis">
-              <div class="mini peca" data-dx="-30" data-dy="250" data-r="-14"><small>Receitas</small><b>R$ 8.500,00</b></div>
-              <div class="mini peca" data-dx="20" data-dy="-210" data-r="11"><small>Fixos</small><b>R$ 2.430,00</b></div>
-              <div class="mini peca" data-dx="250" data-dy="-90" data-r="16"><small>Faturas</small><b>R$ 420,00</b></div>
+              <div class="mini peca"><small>Receitas</small><b data-valor="8500">R$ 8.500,00</b></div>
+              <div class="mini peca"><small>Fixos</small><b data-valor="2430">R$ 2.430,00</b></div>
+              <div class="mini peca"><small>Faturas</small><b data-valor="420">R$ 420,00</b></div>
             </div>
             <div class="linhas-app">
-              <div class="la peca" data-dx="60" data-dy="290" data-r="8"><span class="avt" style="background:#e8eefb;color:#1d5fd1">T</span><div><b>Posto Shell</b><small>Ontem · Transporte</small></div><em>− R$ 310,00</em></div>
-              <div class="la peca" data-dx="190" data-dy="200" data-r="-9"><span class="avt" style="background:#e3f6f0;color:#0b7f63">M</span><div><b>Mercado Extra</b><small>Sex., 20 nov · Mercado</small></div><em>− R$ 620,50</em></div>
+              <div class="la peca"><span class="avt" style="background:#e8eefb;color:#1d5fd1">T</span><div><b>Posto Shell</b><small>Ontem · Transporte</small></div><em data-valor="310" data-prefixo="− ">− R$ 310,00</em></div>
+              <div class="la peca"><span class="avt" style="background:#e3f6f0;color:#0b7f63">M</span><div><b>Mercado Extra</b><small>Sex., 20 nov · Mercado</small></div><em data-valor="620.5" data-prefixo="− ">− R$ 620,50</em></div>
             </div>
           </div>
         </div></div>
-        <div class="moldura flutuante f-meta peca" data-dx="230" data-dy="-230" data-r="20" data-s="1.08" data-base-r="3" aria-hidden="true"><div class="nucleo">
+        <div class="moldura flutuante f-meta peca" aria-hidden="true"><div class="nucleo">
           <h4>Combustível <span>meta do mês</span></h4>
           <div class="f-barra"><i style="width:76%"></i></div>
-          <p><b>R$ 840</b> de R$ 1.100 · restam R$ 260</p>
+          <p><b data-valor="840" data-dec="0">R$ 840</b> de R$ 1.100 · restam R$ 260</p>
         </div></div>
-        <div class="moldura flutuante f-obj peca" data-dx="-60" data-dy="250" data-r="-18" data-s="1.08" data-base-r="-2" aria-hidden="true"><div class="nucleo">
+        <div class="moldura flutuante f-obj peca" aria-hidden="true"><div class="nucleo">
           <h4>iPhone 16 Pro <span>até ago/27</span></h4>
           <div class="f-linha">
             <svg class="anel" viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="19" fill="none" stroke="#eef1f5" stroke-width="6"/><circle cx="24" cy="24" r="19" fill="none" stroke="#12a37f" stroke-width="6" stroke-linecap="round" stroke-dasharray="36 120" transform="rotate(-90 24 24)"/></svg>
-            <div><b>R$ 912</b><p>por mês · preço médio na web</p></div>
+            <div><b data-valor="912" data-dec="0">R$ 912</b><p>por mês · preço médio na web</p></div>
           </div>
         </div></div>
       </div>
@@ -185,6 +185,6 @@
 <!-- @include footer-site.html -->
 <!-- @include cta-mobile.html -->
 <!-- @include cookies.html -->
-<script src="/montagem.js" defer></script>
+<script src="/flutuar.js" defer></script>
 </body>
 </html>

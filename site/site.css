@@ -330,23 +330,24 @@ a.btn{text-decoration:none}
   .bento .moldura:hover,.cta-pill:hover i{transform:none}
 }
 
-/* ---------- Hero: montagem guiada pela rolagem (desktop) ---------- */
-.montagem{overflow:clip}
-.dica-rolar{display:none}
-.montagem.montando{height:240vh}
-.montagem.montando .wrap{position:sticky;top:0;min-height:100dvh;padding-block:112px 72px}
-.montagem.montando .palco{--p:0}
-.montagem.montando .principal .nucleo{overflow:visible;background:transparent;box-shadow:none}
-.montagem.montando .app-topo{border-radius:23px 23px 0 0}
-.montagem.montando .app-corpo{border-radius:0 0 23px 23px}
-.montagem.montando .moldura.principal{background:rgb(255 255 255/calc(.25 + .3 * var(--p)))}
-.montagem.montando .peca{will-change:transform;transition:box-shadow .3s}
-.montagem.montando .disp,.montagem.montando .mini,.montagem.montando .la,.montagem.montando .app-topo{
-  box-shadow:0 24px 40px -18px rgb(14 35 56/calc(.38 * (1 - var(--p))))}
-.montagem.montando .la{background:#fff;border-radius:12px}
-.montagem.montando .minis,.montagem.montando .linhas-app{outline:1.5px dashed rgb(14 35 56/calc(.12 * (1 - var(--p))));outline-offset:3px;border-radius:14px}
-.montagem.montando .dica-rolar{display:flex;align-items:center;gap:10px;margin-top:44px;
-  font-size:13px;font-weight:500;color:var(--ink-500);white-space:nowrap;transition:opacity .2s}
-.dica-rolar span{width:18px;height:28px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ink-400);position:relative}
-.dica-rolar span::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:6px;border-radius:2px;background:var(--ink-500);transform:translateX(-50%);animation:roda 1.6s var(--mola) infinite}
-@keyframes roda{0%{opacity:0;transform:translate(-50%,-2px)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,8px)}}
+/* ---------- Hero: cartões flutuando, com efeito ao clicar ---------- */
+.palco .peca{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.palco .disp,.palco .mini,.palco .la,.palco .flutuante .nucleo{position:relative;overflow:hidden}
+.palco .mini,.palco .la{transition:background .25s var(--mola),box-shadow .25s var(--mola)}
+.palco .mini:hover,.palco .la:hover{background:#fff;box-shadow:0 10px 24px -14px rgb(14 35 56/.35)}
+.palco .la{border-radius:12px}
+@media (prefers-reduced-motion:no-preference){
+  .palco .principal{animation:flutua 7.5s ease-in-out infinite;--amp:-7px}
+  .palco .f-meta{animation:flutua 5.6s ease-in-out -1.4s infinite;--amp:-15px}
+  .palco .f-obj{animation:flutua 6.4s ease-in-out -3.1s infinite;--amp:-12px}
+  .palco .flutuante:hover{animation-play-state:paused}
+}
+@keyframes flutua{0%,100%{translate:0 0}50%{translate:0 var(--amp,-8px)}}
+.onda{position:absolute;border-radius:50%;pointer-events:none;background:rgb(18 163 127/.28);width:var(--d);height:var(--d);transform:translate(-50%,-50%) scale(0);animation:onda .75s var(--mola) forwards}
+.disp .onda{background:rgb(255 255 255/.22)}
+@keyframes onda{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.dica-toque{display:flex;align-items:center;gap:10px;margin-top:40px;font-size:13px;font-weight:500;color:var(--ink-500)}
+.dica-toque span{width:8px;height:8px;border-radius:50%;background:var(--destaque);box-shadow:0 0 0 0 rgb(18 163 127/.5);animation:pulso 2s var(--mola) infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px rgb(18 163 127/0)}100%{box-shadow:0 0 0 0 rgb(18 163 127/0)}}
+@media (max-width:1040px){.dica-toque{display:none}}
+@media (prefers-reduced-motion:reduce){.dica-toque span{animation:none}}
