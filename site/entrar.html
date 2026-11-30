@@ -12,17 +12,28 @@
 <body>
 <!-- @include icones.html -->
 <!-- @include header-site.html -->
-<main id="conteudo" class="auth" style="padding:0;max-width:none">
-  <aside class="lado" aria-label="Benefícios">
-    <h2>Bom ver você de volta.</h2>
-    <ul>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Veja quanto ainda pode gastar este mês</li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Confira as faturas que estão chegando</li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Importe o extrato mais recente em segundos</li>
+<main id="conteudo" class="auth">
+  <aside class="lado" aria-label="O que te espera no painel">
+    <div class="lado-topo">
+      <span class="selo-escuro"><i aria-hidden="true"></i>Seu painel financeiro</span>
+      <h2>Bom ver você de volta.</h2>
+      <p>Seu mês continua de onde você parou.</p>
+    </div>
+    <div class="lado-previa" role="img" aria-label="Exemplo do painel: disponível para gastar R$ 2.371,72; meta de combustível com R$ 840 de R$ 1.100; fatura do Nubank de R$ 420 vencendo dia 10.">
+      <div class="lp-disp" aria-hidden="true"><small>Disponível para gastar</small><b>R$ 2.371,72</b><span>cerca de R$ 79 por dia</span></div>
+      <div class="lp-linha" aria-hidden="true">
+        <div class="lp-card"><small>Combustível</small><div class="lp-barra"><i style="width:76%"></i></div><span><b>R$ 840</b> de R$ 1.100</span></div>
+        <div class="lp-card"><small>Fatura Nubank</small><b class="lp-v">R$ 420,00</b><span>vence dia 10</span></div>
+      </div>
+    </div>
+    <ul class="lado-lista">
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quanto ainda pode gastar este mês</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Faturas e objetivos em dia</li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg>Extrato novo importado em segundos</li>
     </ul>
   </aside>
   <div class="form-lado">
-    <form id="formEntrar" novalidate>
+    <form id="formEntrar" class="form-cartao" novalidate>
       <h1>Entrar</h1>
       <p class="sub">Use o e-mail e a senha da sua conta.</p>
       <div class="err" id="erro" role="alert" hidden></div>
