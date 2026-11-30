@@ -77,6 +77,7 @@
       $('#tabAdmin').hidden = state.usuario?.papel !== 'admin';
       $('#contaEmail').textContent = state.usuario?.email || '';
       render();
+      talvezTour();
     } catch (e) {
       if (!state && !/login|sessão/i.test(e.message)) {
         $('#loading').innerHTML = `<div class="skel-bar"></div><div class="empty" style="min-height:60vh;justify-content:center"><div class="ic">${icon('i-alert')}</div><h3>Não foi possível carregar seu painel</h3><p>${esc(e.message)}</p><button class="btn secondary" id="tentarDeNovo">Tentar de novo</button></div>`;
@@ -366,14 +367,16 @@
     if (!cartaoSel || !cartaoPorId(cartaoSel)) cartaoSel = state.cartoes[0]?.id || null;
     $('#monthLabel').textContent = monthName(cur);
     $$('[data-mes]').forEach(el => el.textContent = monthName(cur));
-    fillSelects(); renderResumo(); renderContas(); renderLanc(); renderCartoes(); renderRec(); renderObjetivos(); renderConfig();
+    fillSelects(); renderPassos(); renderResumo(); renderContas(); renderLanc(); renderCartoes(); renderRec(); renderObjetivos(); renderConfig();
   }
 
   function renderResumo() {
     const c = calcMes(cur), ctx = diaContext(cur);
     $('#kRestante').textContent = brl(c.restante);
     $('#kRestante').className = 'v' + (c.restante < 0 ? ' neg' : '');
-    $('#kPorDia').textContent = ctx.status === 'atual'
+    const semRenda = c.receitas <= 0;
+    $('#kPorDia').textContent = semRenda ? 'Cadastre sua renda para o app calcular quanto você pode gastar'
+      : ctx.status === 'atual'
       ? (c.restante > 0 ? `Cerca de ${brl(c.restante / ctx.rest)} por dia nos ${ctx.rest} dias que faltam` : 'Limite do mês esgotado')
       : ctx.status === 'futuro' ? `Projeção: cerca de ${brl(c.limiteVar / ctx.dim)} por dia` : 'Mês encerrado';
     $('#kReceitas').textContent = brl(c.receitas);
@@ -386,10 +389,10 @@
     $('#kVariaveisSub').textContent = `Limite de ${brl(Math.max(0, c.limiteVar))}`;
 
     const uso = c.limiteVar > 0 ? c.variaveis / c.limiteVar : (c.variaveis > 0 ? 1.01 : 0);
-    const livre = Math.max(0, 1 - uso), R = 36, C = 2 * Math.PI * R;
+    const livre = semRenda ? 0 : Math.max(0, 1 - uso), R = 36, C = 2 * Math.PI * R;
     $('#ring').innerHTML = `<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${R}" fill="none" stroke="rgb(255 255 255/.2)" stroke-width="8"/>
-      <circle cx="42" cy="42" r="${R}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C * livre} ${C}"/></svg>
-      <b><span style="text-align:center">${pct(livre)}<small>livre</small></span></b>`;
+      ${livre > 0 ? `<circle cx="42" cy="42" r="${R}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C * livre} ${C}"/>` : ''}</svg>
+      <b><span style="text-align:center">${semRenda ? '—' : pct(livre)}<small>livre</small></span></b>`;
 
     const poupLabel = c.objetivos > c.poupGeral ? `Objetivos do mês` : (state.metaFixo != null ? 'Poupança mínima' : `Poupança mínima (${state.metaPct}%)`);
     const linha = (sinal, rot, val, cls = '') => `<div class="c-row ${cls}"><span class="sig ${sinal === '+' ? 'mais' : sinal === '−' ? 'menos' : 'igual'}" aria-hidden="true">${sinal}</span><span>${rot}</span><b>${val}</b></div>`;
@@ -1075,6 +1078,10 @@
     if (d.open === 'lanc') { const f = $('#formLanc'); f.data.value = cur === monthKey(new Date()) ? todayISO() : cur + '-01'; $('#dlgLanc').showModal(); f.descricao.focus(); }
     if (d.open === 'rec') { $('#formRec').inicio.value = cur; $('#dlgRec').showModal(); $('#formRec').descricao.focus(); }
     if (d.open === 'objetivo') abrirObjetivo(null);
+    if (d.passo) abrirPasso(d.passo);
+    if (t.hasAttribute('data-ocultar-passos')) { if (await api('setOnboarding', { checklist_oculto: true })) toast('Primeiros passos ocultos. Você pode mostrar de novo em Ajustes.'); }
+    if (t.id === 'verTour') abrirTour();
+    if (t.id === 'mostrarPassos') { if (await api('setOnboarding', { checklist_oculto: false })) { $('header.app nav [data-tab="resumo"]').click(); toast('Primeiros passos de volta no Resumo.'); } }
     if (d.open === 'meta') abrirMeta(null);
     if (d.open === 'cartao' || d.editCartao) {
       const f = $('#formCartao'), c = d.editCartao ? cartaoPorId(d.editCartao) : null;
@@ -1282,6 +1289,139 @@
       if (await api('apagarTudo', {})) toast('Dados apagados.');
     }
   };
+
+  // ---------- primeiro acesso: primeiros passos + tour guiado ----------
+  const PASSOS = [
+    { id: 'renda', titulo: 'Cadastre sua renda', texto: 'Salário ou outra receita que cai todo mês.', feito: () => state.recorrentes.some(r => r.tipo === 'receita'), botao: 'Cadastrar renda' },
+    { id: 'fixos', titulo: 'Adicione suas contas fixas', texto: 'Aluguel, internet, assinaturas, academia.', feito: () => state.recorrentes.some(r => r.tipo === 'despesa'), botao: 'Adicionar conta fixa' },
+    { id: 'extrato', titulo: 'Traga seus gastos', texto: 'Importe o extrato do banco (OFX ou CSV) ou lance um gasto.', feito: () => state.lancamentos.length > 0, botao: 'Importar extrato' },
+    { id: 'cartao', titulo: 'Cadastre seu cartão de crédito', texto: 'Com fechamento e vencimento, as parcelas caem na fatura certa.', feito: () => state.cartoes.length > 0, botao: 'Adicionar cartão' },
+    { id: 'objetivo', titulo: 'Defina um objetivo ou uma meta', texto: 'Juntar para algo ou limitar um gasto, como combustível.', feito: () => state.objetivos.length + state.metasGasto.length > 0, botao: 'Criar objetivo' },
+  ];
+
+  function renderPassos() {
+    const el = $('#primeirosPassos'), ob = state.onboarding || {};
+    const feitos = PASSOS.filter(p => p.feito()).length;
+    if (ob.checklist_oculto || feitos === PASSOS.length) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    const prox = PASSOS.find(p => !p.feito());
+    el.innerHTML = `<div class="passos-topo">
+        <div><span class="eyebrow">Primeiros passos</span><h2>Deixe seu painel pronto em poucos minutos</h2></div>
+        <div class="passos-acoes"><span class="passos-cont">${feitos} de ${PASSOS.length}</span><button class="btn ghost sm" data-ocultar-passos>Ocultar</button></div>
+      </div>
+      <div class="bar passos-bar"><span style="width:${feitos / PASSOS.length * 100}%"></span></div>
+      <ol class="passos-lista">${PASSOS.map(p => {
+        const ok = p.feito();
+        return `<li class="${ok ? 'feito' : p === prox ? 'agora' : ''}">
+          <span class="pl-ic" aria-hidden="true">${ok ? icon('i-check') : PASSOS.indexOf(p) + 1}</span>
+          <div class="pl-txt"><b>${p.titulo}</b><span>${p.texto}</span></div>
+          ${ok ? '<span class="pl-ok">Feito</span>' : `<button class="btn ${p === prox ? 'primary' : 'secondary'} sm" data-passo="${p.id}">${p.botao}</button>`}
+        </li>`;
+      }).join('')}</ol>`;
+  }
+
+  function abrirPasso(id) {
+    const ir = tab => $(`header.app nav [data-tab="${tab}"]`).click();
+    if (id === 'renda' || id === 'fixos') {
+      ir('fixos'); $('#tab-fixos [data-open="rec"]').click();
+      $(`#segTipoRec [data-t="${id === 'renda' ? 'receita' : 'despesa'}"]`).click();
+    }
+    if (id === 'extrato') { ir('lancamentos'); $('#tab-lancamentos .page-head [data-open="importar"]').click(); }
+    if (id === 'cartao') { ir('cartoes'); $('#tab-cartoes .page-head [data-open="cartao"]').click(); }
+    if (id === 'objetivo') { ir('objetivos'); abrirObjetivo(null); }
+  }
+
+  // Tour: destaca uma parte da tela por vez e explica para que serve.
+  const TOUR = [
+    { titulo: 'Bem-vindo ao Controle Pessoal', texto: 'Em um minuto você conhece o que o app faz por você. Dá para pular e rever depois em Ajustes.' },
+    { aba: 'resumo', alvo: '.kpi.main', titulo: 'Quanto você pode gastar', texto: 'O número mais importante do app: o que ainda dá para gastar no mês sem atrapalhar contas, faturas e o que você quer guardar. Embaixo, quanto isso dá por dia.' },
+    { aba: 'resumo', alvo: '#formula', titulo: 'De onde vem esse valor', texto: 'Receitas menos contas fixas, faturas do cartão e o que vai para seus objetivos. Nada fica escondido.' },
+    { aba: 'resumo', alvo: '.contas-card', titulo: 'Contas do mês', texto: 'Tudo o que vence no mês, com prazo. Toque no círculo quando pagar e acompanhe o que falta.' },
+    { aba: 'resumo', alvo: 'header.app .mes', titulo: 'Navegue entre os meses', texto: 'Volte para ver meses passados ou avance para planejar os próximos.' },
+    { aba: 'fixos', alvo: '#tab-fixos .page-head [data-open="rec"]', titulo: 'Comece pelos fixos', texto: 'Salário, aluguel, contas e assinaturas: cadastre uma vez e eles entram sozinhos em todos os meses.' },
+    { aba: 'lancamentos', alvo: '#tab-lancamentos .page-head [data-open="importar"]', titulo: 'Importe o extrato do banco', texto: 'Envie o arquivo OFX ou CSV. O app separa por categoria, ignora o que já foi importado e aprende com suas correções.' },
+    { aba: 'cartoes', alvo: '#tab-cartoes .page-head [data-open="cartao"]', titulo: 'Cartões e faturas', texto: 'Informe fechamento e vencimento. Compras parceladas são distribuídas sozinhas pelas próximas faturas.' },
+    { aba: 'objetivos', alvo: '#tab-objetivos .page-head [data-open="objetivo"]', titulo: 'Objetivos', texto: 'Diga quanto quer juntar e quando. Para compras, o app pesquisa o preço médio do item na web e calcula quanto guardar por mês.' },
+    { aba: 'objetivos', alvo: '#tab-objetivos .page-head [data-open="meta"]', titulo: 'Metas de gasto', texto: 'Um teto mensal para o que você quiser, como R$ 1.100 de combustível. O app compara com o extrato e avisa no ritmo.' },
+    { aba: 'resumo', alvo: '#primeirosPassos', titulo: 'Seus primeiros passos', texto: 'Esta lista fica no Resumo até seu painel estar pronto. Comece pela renda e pelas contas fixas.', ultimo: true },
+  ];
+  let tourI = -1;
+  const tourEl = document.createElement('div');
+  tourEl.id = 'tour'; tourEl.hidden = true;
+  tourEl.innerHTML = `<div class="tour-fundo"></div><div class="tour-buraco" aria-hidden="true"></div>
+    <div class="tour-balao" role="dialog" aria-modal="true" aria-labelledby="tourTitulo" tabindex="-1">
+      <div class="tb-topo"><span id="tourPasso"></span><button class="link" id="tourPular">Pular tour</button></div>
+      <h3 id="tourTitulo"></h3><p id="tourTexto"></p>
+      <div class="tb-pontos" id="tourPontos" aria-hidden="true"></div>
+      <div class="tb-acoes"><button class="btn ghost sm" id="tourVoltar">Voltar</button><button class="btn primary sm" id="tourProx">Próximo</button></div>
+    </div>`;
+  document.body.appendChild(tourEl);
+
+  function alvoVisivel(sel) {
+    if (!sel) return null;
+    return [...document.querySelectorAll(sel)].find(el => el.offsetParent !== null || el.getClientRects().length) || null;
+  }
+  function posicionarTour() {
+    if (tourI < 0) return;
+    const passo = TOUR[tourI], alvo = alvoVisivel(passo.alvo), buraco = $('.tour-buraco'), balao = $('.tour-balao');
+    const celular = innerWidth <= 760;
+    tourEl.classList.toggle('sem-alvo', !alvo);
+    if (!alvo) { buraco.style.cssText = ''; balao.style.cssText = ''; return; }
+    const r = alvo.getBoundingClientRect(), m = 8;
+    Object.assign(buraco.style, { left: r.left - m + 'px', top: r.top - m + 'px', width: r.width + m * 2 + 'px', height: r.height + m * 2 + 'px' });
+    if (celular) { balao.style.cssText = ''; return; }
+    const bw = balao.offsetWidth, bh = balao.offsetHeight, gap = 16;
+    let top = r.bottom + gap;
+    if (top + bh > innerHeight - 12) top = r.top - bh - gap;
+    if (top < 12) top = Math.max(12, Math.min(innerHeight - bh - 12, r.top + 12));
+    const left = Math.max(12, Math.min(innerWidth - bw - 12, r.left + r.width / 2 - bw / 2));
+    balao.style.left = left + 'px'; balao.style.top = top + 'px';
+  }
+  function mostrarPasso(i) {
+    tourI = i;
+    const passo = TOUR[i];
+    if (passo.aba) { const b = $(`header.app nav [data-tab="${passo.aba}"]`); if (!b.classList.contains('on')) b.click(); }
+    $('#tourPasso').textContent = i === 0 ? 'Tour rápido' : `${i} de ${TOUR.length - 1}`;
+    $('#tourTitulo').textContent = i === 0 && state.usuario?.nome ? `Olá, ${state.usuario.nome.split(' ')[0]}. ${passo.titulo}` : passo.titulo;
+    $('#tourTexto').textContent = passo.texto;
+    $('#tourVoltar').hidden = i === 0;
+    $('#tourProx').textContent = i === 0 ? 'Começar o tour' : passo.ultimo ? 'Começar a usar' : 'Próximo';
+    $('#tourPular').textContent = i === 0 ? 'Agora não' : 'Pular tour';
+    $('#tourPontos').innerHTML = TOUR.slice(1).map((_, k) => `<i class="${k + 1 === i ? 'on' : k + 1 < i ? 'feito' : ''}"></i>`).join('');
+    const alvo = alvoVisivel(passo.alvo);
+    if (alvo) {
+      alvo.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (innerWidth > 760 && !alvo.closest('header')) {   // deixa espaço para o balão logo abaixo do destaque
+        const r = alvo.getBoundingClientRect(), precisa = r.height + $('.tour-balao').offsetHeight + 44;
+        if (precisa < innerHeight - 16 && r.top + precisa > innerHeight) scrollBy({ top: r.top - Math.max(84, (innerHeight - precisa) / 2), behavior: 'instant' });
+      }
+      if (innerWidth <= 760) {   // no celular o balão fica embaixo: o destaque precisa ficar acima dele
+        const espaco = innerHeight - $('.tour-balao').offsetHeight - 24, r = alvo.getBoundingClientRect();
+        if (r.bottom > espaco) scrollBy({ top: r.bottom - espaco + 12, behavior: 'instant' });
+      }
+    }
+    requestAnimationFrame(() => { posicionarTour(); $('.tour-balao').focus({ preventScroll: true }); });
+  }
+  function abrirTour() {
+    $$('dialog[open]').forEach(d => d.close());
+    tourEl.hidden = false; document.body.classList.add('em-tour');
+    mostrarPasso(0);
+  }
+  function fecharTour(como) {
+    tourEl.hidden = true; document.body.classList.remove('em-tour'); tourI = -1;
+    $('header.app nav [data-tab="resumo"]').click(); scrollTo({ top: 0 });
+    api('setOnboarding', { tour: como });
+  }
+  $('#tourProx').onclick = () => (TOUR[tourI].ultimo ? fecharTour('concluido') : mostrarPasso(tourI + 1));
+  $('#tourVoltar').onclick = () => tourI > 0 && mostrarPasso(tourI - 1);
+  $('#tourPular').onclick = () => fecharTour('pulado');
+  tourEl.addEventListener('keydown', e => {
+    if (e.key === 'Escape') fecharTour('pulado');
+    if (e.key === 'ArrowRight') $('#tourProx').click();
+    if (e.key === 'ArrowLeft') $('#tourVoltar').click();
+  });
+  addEventListener('resize', () => { if (tourI >= 0) posicionarTour(); });
+  function talvezTour() { if (!(state.onboarding || {}).tour) setTimeout(abrirTour, 500); }
 
   iniciar();
 })();

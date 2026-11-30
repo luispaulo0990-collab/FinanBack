@@ -695,3 +695,65 @@ dialog.medio{width:min(680px,calc(100vw - 32px))}
   .mt-valores b{font-size:22px}
   .chip-info{font-size:12.5px}
 }
+
+/* ===== Primeiro acesso: primeiros passos e tour ===== */
+.primeiros-passos{padding:22px 24px;margin-bottom:16px;background:linear-gradient(135deg,#fff 55%,var(--green-soft));display:grid;gap:14px}
+.passos-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.passos-topo h2{font-size:19px;margin-top:4px}
+.passos-acoes{display:flex;align-items:center;gap:8px}
+.passos-cont{font-size:13.5px;font-weight:600;color:var(--green-hover);background:var(--green-soft);padding:4px 10px;border-radius:999px}
+.passos-bar>span{background:var(--green)}
+.passos-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.passos-lista li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--ink-50)}
+.passos-lista li.agora{background:#fff;box-shadow:inset 0 0 0 1.5px var(--primary),var(--shadow-card)}
+.passos-lista li.feito{background:transparent;opacity:.75}
+.pl-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13.5px;background:#fff;color:var(--ink-600);box-shadow:inset 0 0 0 1.5px var(--ink-200)}
+.agora .pl-ic{background:var(--primary);color:#fff;box-shadow:none}
+.feito .pl-ic{background:var(--success);color:#fff;box-shadow:none}
+.pl-ic svg{width:15px;height:15px}
+.pl-txt{display:grid;min-width:0}
+.pl-txt b{font-weight:600;font-size:15px}
+.pl-txt span{font-size:13px;color:var(--muted)}
+.feito .pl-txt b{text-decoration:line-through;text-decoration-color:var(--ink-300)}
+.pl-ok{font-size:13px;font-weight:600;color:var(--success)}
+
+#tour{position:fixed;inset:0;z-index:95}
+.tour-fundo{position:absolute;inset:0}
+.tour-buraco{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgb(14 35 56/.62),0 0 0 3px var(--green);pointer-events:none;
+  transition:left .45s var(--ease),top .45s var(--ease),width .45s var(--ease),height .45s var(--ease)}
+#tour.sem-alvo .tour-buraco{left:50%!important;top:50%!important;width:0!important;height:0!important;box-shadow:0 0 0 9999px rgb(14 35 56/.62)}
+.tour-balao{position:fixed;width:min(380px,calc(100vw - 24px));background:#fff;border-radius:20px;padding:20px 20px 16px;box-shadow:var(--shadow-overlay);display:grid;gap:8px;outline:none;
+  transition:left .45s var(--ease),top .45s var(--ease)}
+#tour.sem-alvo .tour-balao{left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 24px));padding:28px}
+.tb-topo{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;color:var(--green-hover);text-transform:uppercase;letter-spacing:.06em}
+.tb-topo .link{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:500;font-size:13.5px}
+.tour-balao h3{font-size:19px;letter-spacing:-.01em}
+#tour.sem-alvo .tour-balao h3{font-size:23px}
+.tour-balao p{margin:0;color:var(--ink-600);font-size:15px;line-height:1.55}
+.tb-pontos{display:flex;gap:5px;margin-top:6px}
+.tb-pontos i{width:6px;height:6px;border-radius:999px;background:var(--ink-200);transition:width .3s var(--ease),background .3s}
+.tb-pontos i.feito{background:var(--green)}
+.tb-pontos i.on{width:18px;background:var(--primary)}
+#tour.sem-alvo .tb-pontos{display:none}
+.tb-acoes{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+body.em-tour .fab{visibility:hidden}
+
+@media (max-width:760px){
+  .primeiros-passos{padding:16px}
+  .passos-topo h2{font-size:17px}
+  .passos-lista{grid-template-columns:1fr}
+  .passos-lista li{grid-template-columns:auto minmax(0,1fr);row-gap:10px}
+  .passos-lista li .btn,.passos-lista li .pl-ok{grid-column:2;justify-self:start}
+  .tour-balao{left:12px!important;right:12px;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto}
+  #tour.sem-alvo .tour-balao{transform:none;left:12px!important;top:auto!important}
+  .tb-acoes .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.tour-buraco,.tour-balao,.tb-pontos i{transition:none}}
+
+/* primeiros passos como fila de etapas (botão embaixo do texto) */
+.passos-lista{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.passos-lista li{grid-template-columns:auto minmax(0,1fr);align-items:start;row-gap:12px;padding:14px}
+.passos-lista li .btn,.passos-lista li .pl-ok{grid-column:2;justify-self:start}
+.passos-lista li .pl-ic{margin-top:1px}
+.passos-lista li{grid-template-rows:1fr auto}
+.passos-lista li .btn,.passos-lista li .pl-ok{align-self:end}
