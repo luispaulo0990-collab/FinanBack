@@ -110,6 +110,18 @@
     </div>
   </div>
 
+  <div class="card pad contas-card" style="margin-top:16px">
+    <div class="card-h">
+      <div><h2>Contas do mês</h2><small id="contasSub"></small></div>
+      <div class="segmentos sm" id="segContas">
+        <button data-c="pendentes" class="on">A pagar <small id="cPend">0</small></button>
+        <button data-c="todas">Todas <small id="cTodas">0</small></button>
+      </div>
+    </div>
+    <div class="contas-prog"><div class="bar"><span id="contasBar"></span></div><b id="contasPct"></b></div>
+    <div class="contas-lista" id="contasLista"></div>
+  </div>
+
   <div class="grid g2" style="margin-top:16px">
     <div class="card pad">
       <div class="card-h"><h2>Como chegamos nesse valor</h2></div>
@@ -207,8 +219,9 @@
       <button data-v="mes" class="on">Deste mês <small id="cRecMes">0</small></button>
       <button data-v="todos">Todos cadastrados <small id="cRecAll">0</small></button>
     </div>
-    <span class="hint" id="recHint">Toque no status para marcar como pago ou recebido.</span>
+    <span class="hint" id="recHint">Toque em “Marcar como pago” quando pagar. Toque de novo para desfazer.</span>
   </div>
+  <div class="resumo-faixa" id="fixosResumo"></div>
   <div id="recLista"></div>
 </section>
 

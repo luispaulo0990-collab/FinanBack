@@ -366,7 +366,7 @@
     if (!cartaoSel || !cartaoPorId(cartaoSel)) cartaoSel = state.cartoes[0]?.id || null;
     $('#monthLabel').textContent = monthName(cur);
     $$('[data-mes]').forEach(el => el.textContent = monthName(cur));
-    fillSelects(); renderResumo(); renderLanc(); renderCartoes(); renderRec(); renderObjetivos(); renderConfig();
+    fillSelects(); renderResumo(); renderContas(); renderLanc(); renderCartoes(); renderRec(); renderObjetivos(); renderConfig();
   }
 
   function renderResumo() {
@@ -447,7 +447,7 @@
           <div><dt>Fixos + faturas</dt><dd>${brl(x.fixos + x.cartao)}</dd></div>
           <div><dt>Gastos previstos</dt><dd>${brl(gastos)}</dd></div>
           <div><dt>Guardar</dt><dd>${brl(x.poupanca)}</dd></div>
-          <div class="acc"><dt title="Soma da sobra e do que foi guardado desde este mês">Acumulado com o guardado</dt><dd>${brl(acc)}</dd></div>
+          <div class="acc"><dt title="Soma da sobra e do que foi guardado desde este mês">Acumulado (sobra + guardado)</dt><dd>${brl(acc)}</dd></div>
         </dl>
       </article>`;
     }).join('') + `<div class="proj-legenda"><span><i class="s-fix"></i>Fixos</span><span><i class="s-fat"></i>Faturas</span><span><i class="s-gas"></i>Gastos previstos</span><span><i class="s-pou"></i>Poupança e objetivos</span></div>`;
@@ -559,22 +559,76 @@
       : emptyState('i-card', 'Nenhuma compra nesta fatura', 'Use “Nova compra” ou importe a fatura do cartão (CSV ou OFX).');
   }
 
+  // ---------- contas do mês (fixos + faturas): marcar como pago ----------
+  const diffDias = (de, ate) => Math.round((Date.parse(ate) - Date.parse(de)) / 864e5);
+  function contasDoMes(mk) {
+    const hoje = todayISO(), itens = [];
+    recAtivos(mk).filter(r => r.tipo === 'despesa').forEach(r => {
+      const p = (state.pagos[mk] || {})[r.id];
+      itens.push({ tipo: 'fixo', id: r.id, nome: r.descricao, valor: r.valor, venc: dataNoMes(mk, r.dia), pago: !!p, pagoEm: typeof p === 'string' ? p : null });
+    });
+    state.cartoes.forEach(c => {
+      const tot = totalFatura(mk, c.id), fp = faturaPaga(c.id, mk);
+      if (tot > 0 || fp) itens.push({ tipo: 'fatura', id: c.id, nome: `Fatura ${c.nome}`, valor: fp?.valor || tot, venc: vencimentoDe(c, mk), pago: !!fp, pagoEm: fp?.pago_em || null });
+    });
+    itens.forEach(i => { i.dias = diffDias(hoje, i.venc); i.atrasada = !i.pago && i.dias < 0; });
+    return itens.sort((a, b) => a.pago - b.pago || a.venc.localeCompare(b.venc));
+  }
+  function textoVenc(i, receita) {
+    if (i.pago) return { cls: 'ok', txt: `${receita ? 'Recebido' : 'Pago'}${i.pagoEm ? ' em ' + ddmm(i.pagoEm) : ''}` };
+    if (i.dias < 0) return { cls: 'atraso', txt: `${receita ? 'Atrasado' : 'Venceu'} há ${-i.dias} ${i.dias === -1 ? 'dia' : 'dias'}` };
+    if (i.dias === 0) return { cls: 'perto', txt: receita ? 'Cai hoje' : 'Vence hoje' };
+    if (i.dias <= 5) return { cls: 'perto', txt: `${receita ? 'Cai' : 'Vence'} em ${i.dias} ${i.dias === 1 ? 'dia' : 'dias'}` };
+    return { cls: '', txt: `${receita ? 'Cai' : 'Vence'} em ${ddmm(i.venc)}` };
+  }
+  let filtroContas = 'pendentes';
+  function renderContas() {
+    const itens = contasDoMes(cur), pagas = itens.filter(i => i.pago), pend = itens.filter(i => !i.pago);
+    const total = sum(itens), pago = sum(pagas), atras = pend.filter(i => i.atrasada).length;
+    $('#cPend').textContent = pend.length; $('#cTodas').textContent = itens.length;
+    $('#contasSub').textContent = itens.length ? `${pagas.length} de ${itens.length} pagas · ${brl(pago)} de ${brl(total)}${atras ? ` · ${atras} ${atras > 1 ? 'atrasadas' : 'atrasada'}` : ''}` : '';
+    const pctV = total ? pago / total : 0;
+    $('#contasBar').style.width = (pctV * 100) + '%';
+    $('#contasBar').parentElement.className = 'bar' + (atras ? ' over' : '');
+    $('#contasPct').textContent = pct(pctV);
+    $('.contas-prog').hidden = !itens.length;
+    const lista = filtroContas === 'pendentes' ? pend : itens;
+    if (!itens.length) { $('#contasLista').innerHTML = `<p class="hint">Nenhuma conta neste mês. Cadastre despesas fixas na aba Fixos ou compras nos Cartões.</p>`; return; }
+    if (!lista.length) { $('#contasLista').innerHTML = `<div class="contas-ok">${icon('i-check')}<div><b>Tudo pago em ${monthName(cur, true)}</b><span>${brl(pago)} em ${pagas.length} ${pagas.length === 1 ? 'conta' : 'contas'}.</span></div></div>`; return; }
+    $('#contasLista').innerHTML = lista.map(i => {
+      const v = textoVenc(i);
+      return `<div class="conta${i.pago ? ' paga' : ''}${i.atrasada ? ' atrasada' : ''}">
+        <button class="check" data-conta-tipo="${i.tipo}" data-conta-id="${i.id}" aria-pressed="${i.pago}" aria-label="${i.pago ? 'Desmarcar' : 'Marcar'} ${esc(i.nome)} como paga">${icon('i-check')}</button>
+        <div class="ct-txt"><b>${esc(i.nome)}</b><span class="ct-st ${v.cls}">${v.txt}${i.tipo === 'fatura' ? ' · cartão' : ''}</span></div>
+        <b class="ct-v">${brl(i.valor)}</b>
+      </div>`;
+    }).join('');
+  }
+  $$('#segContas button').forEach(b => b.onclick = () => { filtroContas = b.dataset.c; $$('#segContas button').forEach(x => x.classList.toggle('on', x === b)); renderContas(); });
+
   function renderRec() {
     const ativos = recAtivos(cur);
     $('#cRecMes').textContent = ativos.length; $('#cRecAll').textContent = state.recorrentes.length;
     $('#recHint').hidden = viewRec !== 'mes';
+    $('#fixosResumo').hidden = viewRec !== 'mes';
     if (viewRec === 'mes') {
       const recs = ativos.slice().sort((a, b) => a.dia - b.dia);
       if (!recs.length) { $('#recLista').innerHTML = `<div class="card">${emptyState('i-repeat', 'Nenhum recorrente neste mês', 'Cadastre seu salário, aluguel, contas e assinaturas para o app calcular a projeção.')}</div>`; return; }
-      const st = { pago: ['b-success', 'i-check', 'Pago'], pendente: ['b-warning', 'i-clock', 'Pendente'], atrasado: ['b-error', 'i-alert', 'Atrasado'] };
-      $('#recLista').innerHTML = `<div class="fixos-grade">${recs.map(r => {
-        const s = statusRec(r, cur); let [cls, ic, lbl] = st[s];
-        if (r.tipo === 'receita') lbl = s === 'pago' ? 'Recebido' : s === 'atrasado' ? 'Não recebido' : 'A receber';
-        return `<article class="fixo-card ${s}">
-          <div class="fc-top"><span class="dia" aria-label="Dia ${r.dia}">${r.dia}</span><button class="badge ${cls}" data-pago="${r.id}" title="Toque para alternar">${icon(ic)}${lbl}</button></div>
+      const hoje = todayISO();
+      const info = recs.map(r => { const p = (state.pagos[cur] || {})[r.id], venc = dataNoMes(cur, r.dia); return { r, pago: !!p, pagoEm: typeof p === 'string' ? p : null, venc, dias: diffDias(hoje, venc) }; });
+      const desp = info.filter(i => i.r.tipo === 'despesa'), pagas = desp.filter(i => i.pago), atras = desp.filter(i => !i.pago && i.dias < 0);
+      $('#fixosResumo').innerHTML = tile('Contas pagas', `${pagas.length} de ${desp.length}`, desp.length ? pct(pagas.length / desp.length) + ' das despesas fixas' : '', pagas.length === desp.length && desp.length ? 'pos' : '') +
+        tile('Já pago', brl(sum(pagas, i => i.r.valor)), monthName(cur, true)) +
+        tile('Falta pagar', brl(sum(desp.filter(i => !i.pago), i => i.r.valor)), atras.length ? `${atras.length} ${atras.length > 1 ? 'atrasadas' : 'atrasada'}` : 'nenhuma atrasada', atras.length ? 'aviso' : '');
+      $('#recLista').innerHTML = `<div class="fixos-grade">${info.sort((a, b) => a.pago - b.pago || a.r.dia - b.r.dia).map(i => {
+        const r = i.r, receita = r.tipo === 'receita', v = textoVenc(i, receita);
+        const st = i.pago ? 'pago' : i.dias < 0 ? 'atrasado' : 'pendente';
+        return `<article class="fixo-card ${st}">
+          <div class="fc-top"><span class="dia" aria-label="Dia ${r.dia}">${r.dia}</span><span class="ct-st ${v.cls}">${v.txt}</span></div>
           <b class="fc-nome">${esc(r.descricao)}</b>
           <span class="fc-sub">${avatar(r.categoria)}${esc(r.categoria)}${parcelaInfo(r)}</span>
-          <div class="fc-v ${r.tipo === 'receita' ? 'pos' : ''}">${r.tipo === 'receita' ? '+ ' : ''}${brl(r.valor)}</div>
+          <div class="fc-v ${receita ? 'pos' : ''}">${receita ? '+ ' : ''}${brl(r.valor)}</div>
+          <button class="pagar-btn${i.pago ? ' feito' : ''}" data-pago="${r.id}" aria-pressed="${i.pago}">${icon(i.pago ? 'i-check' : 'i-plus')}<span>${i.pago ? (receita ? 'Recebido · desfazer' : 'Pago · desfazer') : (receita ? 'Marcar como recebido' : 'Marcar como pago')}</span></button>
         </article>`;
       }).join('')}</div>`;
     } else {
@@ -1100,7 +1154,20 @@
       if (fim < r.inicio) return toast('Esse item começa no mês selecionado. Use Excluir.', true);
       if (await confirmar(`Encerrar “${r.descricao}”?`, `O último mês será ${monthName(fim)}. Os meses anteriores continuam como estão.`, 'Encerrar')) { if (await api('encerrarRecorrente', { id: r.id, fim })) toast('Recorrente encerrado.'); }
     }
-    if (d.pago) await api('togglePago', { mes: cur, id: d.pago });
+    if (d.pago) {
+      const r = state.recorrentes.find(x => x.id === d.pago), era = !!(state.pagos[cur] || {})[d.pago];
+      t.classList.toggle('feito', !era); t.setAttribute('aria-pressed', String(!era));
+      if (await api('togglePago', { mes: cur, id: d.pago })) toast(era ? `“${r.descricao}” voltou para a pagar.` : `“${r.descricao}” marcado como ${r.tipo === 'receita' ? 'recebido' : 'pago'}.`);
+    }
+    if (d.contaTipo) {
+      const marcar = t.getAttribute('aria-pressed') !== 'true';
+      t.setAttribute('aria-pressed', String(marcar)); t.closest('.conta')?.classList.toggle('paga', marcar);
+      const nome = t.closest('.conta')?.querySelector('b')?.textContent || 'Conta';
+      const ok = d.contaTipo === 'fatura'
+        ? await api('toggleFatura', { cartao_id: d.contaId, mes: cur, valor: totalFatura(cur, d.contaId) })
+        : await api('togglePago', { mes: cur, id: d.contaId });
+      if (ok) toast(marcar ? `“${nome}” marcada como paga.` : `“${nome}” voltou para a pagar.`);
+    }
     if (d.delCat) {
       if (await confirmar(`Remover a categoria “${d.delCat}”?`, 'Lançamentos que já usam essa categoria continuam com ela.', 'Remover')) await api('delCategoria', { nome: d.delCat });
     }

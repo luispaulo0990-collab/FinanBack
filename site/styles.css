@@ -422,21 +422,21 @@ button.link:hover{text-decoration:underline}
 .cat-info .row{margin-bottom:6px}
 
 /* Projeção em cartões por mês */
-.proj{display:grid;grid-template-columns:repeat(6,minmax(216px,1fr));gap:12px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
-.mes-card{scroll-snap-align:start;background:var(--ink-50);border-radius:18px;padding:16px;display:grid;gap:4px;align-content:start;transition:transform .3s var(--ease)}
+.proj{display:grid;grid-template-columns:repeat(6,minmax(232px,1fr));gap:12px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
+.mes-card{min-width:0;overflow:hidden;scroll-snap-align:start;background:var(--ink-50);border-radius:18px;padding:16px;display:grid;gap:4px;align-content:start;transition:transform .3s var(--ease)}
 .mes-card:hover{transform:translateY(-2px)}
 .mes-card.atual{background:#fff;box-shadow:inset 0 0 0 1.5px var(--primary)}
 .mc-top{display:flex;justify-content:space-between;align-items:center}
 .mc-top b{font-family:var(--display);font-weight:600}
 .mes-card>small{font-size:12.5px;color:var(--muted);margin-top:6px}
-.mc-v{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.mc-v{font-family:var(--display);font-size:clamp(18px,1.6vw,22px);overflow-wrap:anywhere;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .mc-barra{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--ink-100);margin:8px 0 10px}
 .mc-barra i,.proj-legenda i{display:block;height:100%}
 .s-fix{background:#0e2338}.s-fat{background:#0e8fb3}.s-gas{background:#7aa7f0}.s-pou{background:var(--green)}
 .mes-card dl{margin:0;display:grid;gap:5px}
-.mes-card dl div{display:flex;justify-content:space-between;gap:8px;font-size:13px}
-.mes-card dt{color:var(--muted);white-space:nowrap}
-.mes-card dd{margin:0;font-variant-numeric:tabular-nums;font-weight:500}
+.mes-card dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:10px;font-size:13px;line-height:1.35}
+.mes-card dt{color:var(--muted);min-width:0}
+.mes-card dd{margin:0;font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap;text-align:right}
 .mes-card dl .acc{margin-top:4px;padding-top:8px;box-shadow:inset 0 1px 0 var(--ink-200)}
 .mes-card dl .acc dd{font-weight:600}
 .proj-legenda{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);padding-top:4px}
@@ -562,7 +562,7 @@ dialog.medio{width:min(680px,calc(100vw - 32px))}
   .item select.inline{grid-column:2;grid-row:2;justify-self:start;max-width:100%}
   .item .it-acoes{grid-column:3;grid-row:2;justify-self:end;opacity:1}
   .it-val{min-width:0}
-  .proj{grid-template-columns:repeat(6,78%)}
+  .proj{grid-template-columns:repeat(6,minmax(240px,84%))}
   .obj-grade,.meta-grade{grid-template-columns:1fr}
   .linha-form{flex-wrap:wrap}
   .linha-form .btn{width:100%}
@@ -570,3 +570,54 @@ dialog.medio{width:min(680px,calc(100vw - 32px))}
   .oc-preco .link{grid-column:2}
 }
 @media (prefers-reduced-motion:reduce){.mes-card,.fixo-card,.obj-card,.btn{transition:none}.mes-card:hover,.fixo-card:hover,.obj-card:hover{transform:none}}
+
+/* ===== Contas do mês e marcar como pago ===== */
+.segmentos.sm button{height:30px;padding:0 12px;font-size:13.5px}
+.contas-card .card-h small{display:block;margin-top:2px}
+.contas-prog{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:14px}
+.contas-prog b{font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--ink-700)}
+.contas-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.conta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--ink-50);
+  transition:background .25s var(--ease),opacity .25s var(--ease)}
+.conta:hover{background:var(--ink-100)}
+.conta.atrasada{background:var(--error-soft)}
+.conta.paga{background:var(--success-soft)}
+.conta.paga .ct-txt b,.conta.paga .ct-v{color:var(--ink-500)}
+.ct-txt{display:grid;min-width:0}
+.ct-txt b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct-v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ct-st{font-size:12.5px;color:var(--muted);font-weight:500}
+.ct-st.perto{color:var(--warning)}
+.ct-st.atraso{color:var(--error)}
+.ct-st.ok{color:var(--success)}
+/* círculo de marcar */
+.check{all:unset;box-sizing:border-box;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;
+  box-shadow:inset 0 0 0 2px var(--ink-300);color:transparent;transition:background .2s var(--ease),box-shadow .2s var(--ease),transform .15s var(--ease)}
+.check svg{width:16px;height:16px;transform:scale(.4);transition:transform .3s var(--ease)}
+.check:hover{box-shadow:inset 0 0 0 2px var(--green);color:var(--green)}
+.check:hover svg{transform:scale(.8)}
+.check:active{transform:scale(.9)}
+.check:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.check[aria-pressed="true"]{background:var(--success);box-shadow:none;color:#fff}
+.check[aria-pressed="true"] svg{transform:scale(1)}
+.conta.atrasada .check{box-shadow:inset 0 0 0 2px var(--error)}
+.contas-ok{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;background:var(--success-soft);color:var(--success)}
+.contas-ok svg{width:28px;height:28px;flex:none;padding:6px;border-radius:50%;background:var(--success);color:#fff}
+.contas-ok b{display:block;color:var(--text)}
+.contas-ok span{font-size:14px;color:var(--ink-600)}
+/* botão nos cartões da aba Fixos */
+.fixo-card{grid-template-rows:auto auto auto 1fr auto}
+.fixo-card .fc-top .ct-st{padding:3px 10px;border-radius:999px;background:var(--ink-50)}
+.fixo-card.atrasado{box-shadow:inset 0 0 0 1.5px var(--error),var(--shadow-card)}
+.pagar-btn{all:unset;box-sizing:border-box;cursor:pointer;margin-top:10px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-weight:600;font-size:14.5px;background:var(--secondary);color:#fff;transition:background .2s var(--ease),transform .15s var(--ease)}
+.pagar-btn svg{width:16px;height:16px}
+.pagar-btn:hover{background:#163a5c}
+.pagar-btn:active{transform:scale(.98)}
+.pagar-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.pagar-btn.feito{background:#fff;color:var(--success);box-shadow:inset 0 0 0 1.5px var(--success-soft)}
+.pagar-btn.feito:hover{background:var(--success-soft)}
+@media (max-width:760px){
+  .contas-card .card-h{align-items:flex-start}
+  .contas-lista{grid-template-columns:1fr}
+}
