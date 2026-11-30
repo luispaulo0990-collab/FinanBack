@@ -522,7 +522,7 @@
     $('#cartoesVazio').innerHTML = vazio ? `<div class="card">${emptyState('i-card', 'Nenhum cartão cadastrado', 'Cadastre seus cartões com o dia de fechamento e de vencimento. O app distribui cada compra e cada parcela na fatura certa.', '<button class="btn primary" data-open="cartao">Cadastrar cartão</button>')}</div>` : '';
     if (vazio) return;
     const c = cartaoPorId(cartaoSel);
-    $('#segCartoes').innerHTML = state.cartoes.map(k => `<button data-cartao="${k.id}" class="${k.id === c.id ? 'on' : ''}">${esc(k.nome)} <small>${brl(totalFatura(cur, k.id))}</small></button>`).join('');
+    $('#segCartoes').innerHTML = state.cartoes.map(k => `<button data-cartao="${k.id}" class="${k.id === c.id ? 'on' : ''}" title="${esc(k.nome)}"><span class="sc-nome">${esc(k.nome)}</span> <small>${brl(totalFatura(cur, k.id))}</small></button>`).join('');
 
     const usado = limiteUsado(c), lim = c.limite;
     $('#plastico').innerHTML = `
@@ -535,8 +535,8 @@
     const prox = totalFatura(addMonths(cur, 1), c.id);
     $('#fatKpis').innerHTML = `
       <div class="card kpi"><div class="l">Fatura de ${monthName(cur, true)}</div><div class="v">${brl(tot)}</div><div class="h"><span class="badge ${cls}">${icon(ic)}${lbl}</span></div></div>
-      <div class="card kpi"><div class="l">Fechamento e vencimento</div><div class="v" style="font-size:18px">${ddmm(fechamentoDe(c, cur))} → ${ddmm(vencimentoDe(c, cur))}</div><div class="h">Compras a partir do dia ${c.dia_fechamento} vão para a fatura seguinte</div></div>
-      <div class="card kpi"><div class="l">Próxima fatura (${monthName(addMonths(cur, 1), true)})</div><div class="v">${brl(prox)}</div><div class="h">já comprometido até agora</div></div>`;
+      <div class="card kpi"><div class="l">Fecha → vence</div><div class="v" style="font-size:18px">${ddmm(fechamentoDe(c, cur))} → ${ddmm(vencimentoDe(c, cur))}</div><div class="h">Melhor dia de compra: ${c.dia_fechamento}</div></div>
+      <div class="card kpi"><div class="l">Próxima fatura (${monthName(addMonths(cur, 1), true)})</div><div class="v">${brl(prox)}</div><div class="h">já comprometido</div></div>`;
 
     const meses = [0, 1, 2, 3, 4, 5].map(i => addMonths(cur, i)), vals = meses.map(m => totalFatura(m, c.id)), mx = Math.max(1, ...vals);
     $('#timeline').innerHTML = meses.map((m, i) => `<button data-ir-mes="${m}" class="${i === 0 ? 'on' : ''}"><small>${monthName(m, true)}</small><b>${brl(vals[i])}</b><i style="width:${Math.max(4, vals[i] / mx * 100)}%"></i></button>`).join('');
@@ -743,8 +743,18 @@
     $$('header.app nav button').forEach(x => x.classList.toggle('on', x === b));
     $$('main > section').forEach(s => s.hidden = s.id !== 'tab-' + b.dataset.tab);
     if (b.dataset.tab === 'admin') carregarAdmin();
+    atualizarFab(b.dataset.tab);
     window.scrollTo({ top: 0 });
   });
+  const FAB = { resumo: ['lanc', 'Lançar', 'Novo lançamento'], lancamentos: ['lanc', 'Lançar', 'Novo lançamento'], cartoes: ['compra', 'Compra', 'Nova compra no cartão'],
+    fixos: ['rec', 'Fixo', 'Novo recorrente'], objetivos: ['objetivo', 'Objetivo', 'Novo objetivo'] };
+  function atualizarFab(tab) {
+    const f = $('#fab'); let cfg = FAB[tab];
+    if (tab === 'cartoes' && state && !state.cartoes.length) cfg = ['cartao', 'Cartão', 'Novo cartão'];
+    f.hidden = !cfg;
+    if (!cfg) return;
+    f.dataset.open = cfg[0]; f.querySelector('span').textContent = cfg[1]; f.setAttribute('aria-label', cfg[2]);
+  }
   const goMonth = mk => { cur = mk; render(); };
   $('#prevMonth').onclick = () => goMonth(addMonths(cur, -1));
   $('#nextMonth').onclick = () => goMonth(addMonths(cur, 1));

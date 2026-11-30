@@ -621,3 +621,35 @@ dialog.medio{width:min(680px,calc(100vw - 32px))}
   .contas-card .card-h{align-items:flex-start}
   .contas-lista{grid-template-columns:1fr}
 }
+
+/* ===== Cartões no celular ===== */
+#segCartoes{width:100%;scrollbar-width:none}
+#segCartoes button{flex:none;max-width:72vw}
+.sc-nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media (max-width:760px){
+  #tab-cartoes .page-head{margin-bottom:16px}
+  #tab-cartoes .acoes-topo{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  #tab-cartoes .acoes-topo .btn{height:40px;font-size:14px;padding:0 10px}
+  #btnNovaCompra{display:none}
+  .plastico{min-height:0;padding:18px 18px 16px;gap:16px;border-radius:20px}
+  .plastico .nome{font-size:17px}
+  .plastico .info b{font-size:14px}
+  .fat-kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .fat-kpis .kpi{padding:12px 14px}
+  .fat-kpis .kpi:first-child{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;row-gap:4px}
+  .fat-kpis .kpi:first-child .l{width:100%}
+  .fat-kpis .kpi:first-child .v{margin:0;font-size:24px}
+  .fat-kpis .kpi .l{font-size:12.5px}
+  .fat-kpis .kpi .v{font-size:17px!important;margin-top:4px}
+  .fat-kpis .kpi:first-child .v{font-size:24px!important}
+  .fat-kpis .kpi .h{font-size:12px}
+  .timeline{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;padding:2px 2px 6px;margin-inline:-2px;scrollbar-width:none}
+  .timeline button{flex:none;width:128px;scroll-snap-align:start}
+  #tab-cartoes .card.pad{padding:16px 14px}
+  #fatTitulo{font-size:17px}
+  #tab-cartoes .card-h{gap:10px}
+  #fatAcoes{width:100%}
+  #fatAcoes .btn{flex:1}
+  #fatLista .item{padding:10px 6px}
+  .total-linha{padding:12px 14px}
+}
