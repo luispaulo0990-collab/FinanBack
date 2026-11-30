@@ -8,7 +8,7 @@
 <meta property="og:description" content="Sua conta foi criada. Veja os próximos passos.">
 <!-- @include og.html -->
 <!-- @include head.html -->
-<link rel="stylesheet" href="/site.css">
+<!-- @include site-head.html -->
 </head>
 <body>
 <!-- @include icones.html -->
@@ -16,14 +16,14 @@
 <main id="conteudo" class="mensagem" style="max-width:none">
   <div class="box" id="caixa">
     <div class="selo" aria-hidden="true"><svg><use href="#i-check"/></svg></div>
-    <h1 id="titulo">Obrigado! Sua conta está pronta.</h1>
+    <h1 id="titulo">Obrigado. Sua conta está pronta.</h1>
     <p id="texto">Três passos para ver quanto você pode gastar ainda hoje:</p>
     <ol class="proximos" id="passos">
       <li><svg aria-hidden="true"><use href="#i-trend"/></svg>Cadastre sua renda e seus gastos fixos</li>
       <li><svg aria-hidden="true"><use href="#i-card"/></svg>Adicione seus cartões com fechamento e vencimento</li>
       <li><svg aria-hidden="true"><use href="#i-upload"/></svg>Importe o extrato do banco (OFX ou CSV)</li>
     </ol>
-    <div class="ctas"><a class="btn primary" href="/app" id="ctaObrigado">Abrir meu painel</a></div>
+    <div class="ctas"><a class="cta-pill" href="/app" id="ctaObrigado"><span>Abrir meu painel</span><i aria-hidden="true"><svg><use href="#i-arrow"/></svg></i></a></div>
   </div>
 </main>
 <!-- @include footer-site.html -->

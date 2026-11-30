@@ -30,6 +30,16 @@
     if (banner) banner.hidden = true;
   });
 
+  // Entrada dos blocos ao rolar a página (sem escutar o evento de scroll).
+  const revelar = document.querySelectorAll('.revela');
+  if (revelar.length) {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) revelar.forEach(el => el.classList.add('visto'));
+    else {
+      const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visto'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      revelar.forEach(el => io.observe(el));
+    }
+  }
+
   // Erros do navegador → /api/log (no máximo 5 por página)
   let enviados = 0;
   function reportar(mensagem, stack) {

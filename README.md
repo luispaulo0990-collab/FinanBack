@@ -1,6 +1,6 @@
 # Controle Pessoal
 
-Controle de gastos pessoais: projeção mensal de quanto você pode gastar, cartões de crédito e faturas, importação de extrato (OFX/CSV) com categorização automática, metas e dicas.
+Controle de gastos pessoais: projeção mensal de quanto você pode gastar, cartões de crédito e faturas, importação de extrato (OFX/CSV) com categorização automática, objetivos de economia (reserva ou compra, com preço médio pesquisado na web), metas de gasto comparadas com o extrato e dicas.
 
 ## Estrutura
 
@@ -33,7 +33,8 @@ Não use o banco de produção para testes. Para testar com a Neon, crie uma bra
 |---|---|---|
 | `/api/auth` | GET / POST | Sessão atual; `entrar`, `criar`, `sair`, `trocarSenha`, `excluirConta` |
 | `/api/estado` | GET | Todos os dados do usuário (com ETag / 304) |
-| `/api/acao` | POST | `{ acao, dados }`: lançamentos, recorrentes, cartões, compras, faturas, importação, metas, backup |
+| `/api/acao` | POST | `{ acao, dados }`: lançamentos, recorrentes, cartões, compras, faturas, importação, objetivos e aportes, metas de gasto, backup |
+| `/api/preco?q=` | GET | Preço típico de um item (mediana, faixa e ofertas) a partir do Buscapé. 15 buscas a cada 10 min por usuário |
 | `/api/admin` | GET | Últimos erros e números gerais (só administrador) |
 | `/api/log` | POST | Erros de JavaScript do navegador |
 | `/api/saude` | GET | Verificação de funcionamento (banco e região) |

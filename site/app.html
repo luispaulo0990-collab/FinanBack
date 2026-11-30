@@ -2,34 +2,40 @@
 <html lang="pt-BR">
 <head>
 <title>Meu painel · Controle Pessoal</title>
-<meta name="description" content="Seu painel financeiro: quanto você pode gastar no mês, lançamentos, cartões e faturas, gastos fixos e metas.">
+<meta name="description" content="Seu painel financeiro: quanto você pode gastar no mês, lançamentos, cartões e faturas, gastos fixos, objetivos e metas de gasto.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Meu painel · Controle Pessoal">
-<meta property="og:description" content="Seu painel financeiro com projeção mensal, cartões e faturas.">
+<meta property="og:description" content="Seu painel financeiro com projeção mensal, cartões, objetivos e metas de gasto.">
 <!-- @include og.html -->
 <!-- @include head.html -->
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16" cy="14" r="1.5"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
-  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/></symbol>
-  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></symbol>
-  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16" cy="14" r="1.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17M16 17H7V8"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
-  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
-  <symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5h5v5h-5z"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17.5v.01"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 11v6M12 7v.01"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5h5v5h-5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 7v6M12 17.5v.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 11v6M12 7v.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-piggy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9c1 .5 2 1.6 2 3h-1.5c-.4 1.3-1.2 2.4-2.5 3.2V19h-3v-2h-3v2H8v-3.6A6 6 0 0 1 11 5h3c2 0 3.7.9 5 2.3"/><path d="M15 9h.01"/><path d="M2 9.5A2.5 2.5 0 0 0 4.5 12H5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/></symbol>
 </svg>
 
@@ -53,7 +59,8 @@
     <button data-tab="lancamentos">Lançamentos</button>
     <button data-tab="cartoes">Cartões</button>
     <button data-tab="fixos">Fixos</button>
-    <button data-tab="config">Metas</button>
+    <button data-tab="objetivos">Objetivos</button>
+    <button data-tab="config">Ajustes</button>
     <button data-tab="admin" id="tabAdmin" hidden>Logs</button>
   </nav>
   <div class="mes">
@@ -70,7 +77,7 @@
 <section id="tab-resumo">
   <div class="page-head">
     <div><div class="eyebrow" data-mes></div><h1>Resumo do mês</h1></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div class="acoes-topo">
       <button class="btn secondary" id="todayMonth">Ir para o mês atual</button>
       <button class="btn primary" data-open="lanc"><svg><use href="#i-plus"/></svg>Novo lançamento</button>
     </div>
@@ -98,7 +105,7 @@
       <div class="v" id="kCartao"></div><div class="h" id="kCartaoSub"></div>
     </div>
     <div class="card kpi">
-      <div class="l"><i style="background:var(--ink-100);color:var(--ink-700)"><svg><use href="#i-cart"/></svg></i>Variáveis à vista</div>
+      <div class="l"><i style="background:var(--ink-100);color:var(--ink-700)"><svg><use href="#i-cart"/></svg></i>Gastos à vista</div>
       <div class="v" id="kVariaveis"></div><div class="h" id="kVariaveisSub"></div>
     </div>
   </div>
@@ -106,7 +113,7 @@
   <div class="grid g2" style="margin-top:16px">
     <div class="card pad">
       <div class="card-h"><h2>Como chegamos nesse valor</h2></div>
-      <div class="flow" id="formula"></div>
+      <div class="calc" id="formula"></div>
       <div class="meter">
         <div class="row"><span>Uso do limite de gastos à vista</span><b id="usoPct"></b></div>
         <div class="bar" id="usoBar"><span></span></div>
@@ -131,8 +138,8 @@
   </div>
 
   <div class="card pad" style="margin-top:16px">
-    <div class="card-h"><h2>Projeção dos próximos 6 meses</h2><small>fixos, parcelas já assumidas e média dos seus gastos</small></div>
-    <div class="sheet"><table id="projTable"></table></div>
+    <div class="card-h"><h2>Próximos 6 meses</h2><small>fixos, parcelas já assumidas, objetivos e média dos seus gastos</small></div>
+    <div class="proj" id="proj"></div>
   </div>
 </section>
 
@@ -140,11 +147,12 @@
 <section id="tab-lancamentos" hidden>
   <div class="page-head">
     <div><div class="eyebrow" data-mes></div><h1>Lançamentos</h1><p>Gastos à vista (débito, Pix, dinheiro) e receitas avulsas. Compras no crédito ficam em Cartões.</p></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div class="acoes-topo">
       <button class="btn secondary" data-open="importar" data-destino="conta"><svg><use href="#i-upload"/></svg>Importar extrato</button>
       <button class="btn primary" data-open="lanc"><svg><use href="#i-plus"/></svg>Novo lançamento</button>
     </div>
   </div>
+  <div class="resumo-faixa" id="lancResumo"></div>
   <div class="card pad">
     <div class="toolbar">
       <div class="segmentos" id="segLanc">
@@ -154,7 +162,7 @@
       </div>
       <select class="sel" id="filtroCat" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select>
     </div>
-    <div class="tbl-wrap"><table class="list" id="lancTable"></table></div>
+    <div id="lancLista"></div>
   </div>
 </section>
 
@@ -162,7 +170,7 @@
 <section id="tab-cartoes" hidden>
   <div class="page-head">
     <div><div class="eyebrow">Fatura com vencimento em <span data-mes></span></div><h1>Cartões de crédito</h1></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div class="acoes-topo">
       <button class="btn secondary" data-open="cartao"><svg><use href="#i-card"/></svg>Novo cartão</button>
       <button class="btn secondary" data-open="importar" data-destino="cartao" id="btnImpFatura"><svg><use href="#i-upload"/></svg>Importar fatura</button>
       <button class="btn primary" data-open="compra" id="btnNovaCompra"><svg><use href="#i-plus"/></svg>Nova compra</button>
@@ -182,8 +190,8 @@
       </div>
     </div>
     <div class="card pad" style="margin-top:16px">
-      <div class="card-h"><h2 id="fatTitulo">Fatura</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap" id="fatAcoes"></div></div>
-      <div class="tbl-wrap"><table class="list" id="fatTable"></table></div>
+      <div class="card-h"><h2 id="fatTitulo">Fatura</h2><div class="acoes-linha" id="fatAcoes"></div></div>
+      <div id="fatLista"></div>
     </div>
   </div>
 </section>
@@ -194,37 +202,57 @@
     <div><div class="eyebrow" data-mes></div><h1>Fixos e recorrentes</h1><p>Salário, aluguel, contas, assinaturas. Entram sozinhos em todos os meses do período.</p></div>
     <button class="btn primary" data-open="rec"><svg><use href="#i-plus"/></svg>Novo recorrente</button>
   </div>
-  <div class="card pad">
-    <div class="toolbar">
-      <div class="segmentos" id="segRec">
-        <button data-v="mes" class="on">Deste mês <small id="cRecMes">0</small></button>
-        <button data-v="todos">Todos cadastrados <small id="cRecAll">0</small></button>
-      </div>
-      <span class="hint" id="recHint">Clique no status para marcar como pago ou recebido.</span>
+  <div class="toolbar">
+    <div class="segmentos" id="segRec">
+      <button data-v="mes" class="on">Deste mês <small id="cRecMes">0</small></button>
+      <button data-v="todos">Todos cadastrados <small id="cRecAll">0</small></button>
     </div>
-    <div class="tbl-wrap"><table class="list" id="recTable"></table></div>
+    <span class="hint" id="recHint">Toque no status para marcar como pago ou recebido.</span>
+  </div>
+  <div id="recLista"></div>
+</section>
+
+<!-- OBJETIVOS -->
+<section id="tab-objetivos" hidden>
+  <div class="page-head">
+    <div><div class="eyebrow">Planejamento</div><h1>Objetivos e metas</h1><p>Guarde dinheiro para algo, planeje uma compra com preço pesquisado na web e acompanhe limites de gasto pelo seu extrato.</p></div>
+    <div class="acoes-topo">
+      <button class="btn secondary" data-open="meta"><svg><use href="#i-gauge"/></svg>Nova meta de gasto</button>
+      <button class="btn primary" data-open="objetivo"><svg><use href="#i-plus"/></svg>Novo objetivo</button>
+    </div>
+  </div>
+  <div class="resumo-faixa" id="objResumo"></div>
+
+  <div class="secao-app">
+    <div class="secao-h"><h2>Objetivos</h2><small>reservas e compras planejadas</small></div>
+    <div class="obj-grade" id="objLista"></div>
+  </div>
+
+  <div class="secao-app">
+    <div class="secao-h"><h2>Metas de gasto</h2><small id="metaHint">comparadas com seus lançamentos e cartões de <span data-mes></span></small></div>
+    <div class="meta-grade" id="metaLista"></div>
   </div>
 </section>
 
-<!-- CONFIG -->
+<!-- AJUSTES -->
 <section id="tab-config" hidden>
   <div class="page-head">
-    <div><div class="eyebrow">Configurações</div><h1>Metas e orçamento</h1><p>Defina quanto quer guardar e, se quiser, um limite por categoria.</p></div>
+    <div><div class="eyebrow">Configurações</div><h1>Ajustes</h1><p>Poupança mínima, categorias, regras automáticas, backup e conta.</p></div>
   </div>
   <div class="grid g2">
     <form class="card pad" id="formMeta">
-      <div class="card-h"><h2>Meta de poupança</h2></div>
-      <p class="hint" style="margin-bottom:16px">Esse valor é separado antes de calcular quanto você pode gastar no mês.</p>
+      <div class="card-h"><h2>Poupança mínima do mês</h2></div>
+      <p class="hint" style="margin-bottom:16px">Separada antes de calcular quanto você pode gastar. Se a soma dos seus objetivos for maior, vale o valor dos objetivos.</p>
       <div class="form-grid">
         <div class="field"><label for="metaPct">% da renda</label><input id="metaPct" name="pct" type="number" min="0" max="100" step="1"></div>
         <div class="field"><label for="metaFixo">ou valor fixo</label><div class="money"><span>R$</span><input id="metaFixo" name="fixo" inputmode="decimal" placeholder="opcional"></div></div>
         <small class="hint full">Se preencher o valor fixo, ele substitui a porcentagem.</small>
       </div>
-      <div style="margin-top:16px"><button class="btn primary" type="submit">Salvar meta</button></div>
+      <div style="margin-top:16px"><button class="btn primary" type="submit">Salvar</button></div>
     </form>
     <div class="card pad">
       <div class="card-h"><h2>Categorias</h2></div>
-      <form id="formCat" style="display:flex;gap:8px;align-items:flex-end">
+      <form id="formCat" class="linha-form">
         <div class="field" style="flex:1"><label for="catNome">Nova categoria</label><input id="catNome" name="nome" required placeholder="Ex.: Pets"></div>
         <button class="btn secondary" type="submit">Adicionar</button>
       </form>
@@ -233,20 +261,14 @@
   </div>
 
   <div class="card pad" style="margin-top:16px">
-    <div class="card-h"><h2>Limite mensal por categoria</h2><small>soma gastos à vista e parcelas do cartão no mês · em branco = sem limite</small></div>
-    <div class="tbl-wrap"><table class="list" id="orcTable"></table></div>
-    <div style="margin-top:16px"><button class="btn primary" id="saveOrc">Salvar limites</button></div>
-  </div>
-
-  <div class="card pad" style="margin-top:16px">
-    <div class="card-h"><h2>Categorização automática</h2><small>regras que o app aprendeu quando você corrigiu uma categoria</small></div>
+    <div class="card-h"><h2>Categorização automática</h2><small>o que o app aprendeu quando você corrigiu uma categoria</small></div>
     <div id="regras"></div>
   </div>
 
   <div class="card pad" style="margin-top:16px">
     <div class="card-h"><h2>Backup dos dados</h2></div>
-    <p class="hint" style="margin-bottom:16px">Seus dados ficam no banco. Exporte uma cópia de vez em quando, ou importe o backup da versão antiga (arquivo .json).</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <p class="hint" style="margin-bottom:16px">Seus dados ficam no banco. Exporte uma cópia de vez em quando, ou importe um backup (.json).</p>
+    <div class="acoes-linha">
       <button class="btn secondary" id="exportBtn">Exportar backup (.json)</button>
       <label class="btn secondary">Importar backup<input type="file" id="importFile" accept=".json" hidden></label>
       <button class="btn secondary" id="exportCsv">Exportar mês (.csv)</button>
@@ -279,7 +301,7 @@
     <button class="btn secondary" id="recarregarLogs">Atualizar</button>
   </div>
   <div class="fat-kpis" id="adminResumo" style="margin-bottom:16px"></div>
-  <div class="card pad"><div class="tbl-wrap"><table class="list" id="adminTabela"></table></div></div>
+  <div class="card pad"><div id="adminLista"></div></div>
 </section>
 </main>
 <button class="btn primary fab" data-open="lanc" aria-label="Novo lançamento"><svg aria-hidden="true"><use href="#i-plus"/></svg>Lançar</button>
@@ -377,6 +399,74 @@
     <div class="foot">
       <button type="button" class="btn ghost" data-close>Cancelar</button>
       <button type="submit" class="btn primary">Adicionar compra</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal: objetivo -->
+<dialog id="dlgObjetivo" class="medio">
+  <form id="formObjetivo">
+    <div class="body">
+      <h3 id="objTitulo">Novo objetivo</h3>
+      <p class="lead">Defina o ponto de chegada e o app calcula o caminho.</p>
+      <input type="hidden" name="id">
+      <input type="hidden" name="tipo" value="reserva">
+      <div class="segmentos" id="segTipoObj" style="margin-bottom:16px">
+        <button type="button" data-t="reserva" class="on"><svg aria-hidden="true" style="width:16px;height:16px"><use href="#i-piggy"/></svg>Guardar dinheiro</button>
+        <button type="button" data-t="compra"><svg aria-hidden="true" style="width:16px;height:16px"><use href="#i-bag"/></svg>Comprar algo</button>
+      </div>
+      <div class="form-grid">
+        <div class="field full"><label for="oNome" id="oNomeLbl">Para quê?</label><input id="oNome" name="nome" required placeholder="Ex.: Reserva de emergência, viagem para o Chile"></div>
+
+        <div class="full pesquisa" id="oPesquisa" hidden>
+          <div class="linha-form">
+            <div class="field" style="flex:1"><label for="oBusca">Pesquisar preço na web</label><input id="oBusca" placeholder="Ex.: iPhone 16 Pro 256GB"></div>
+            <button type="button" class="btn secondary" id="oBuscar"><svg aria-hidden="true"><use href="#i-search"/></svg>Pesquisar</button>
+          </div>
+          <div id="oPreco" aria-live="polite"></div>
+        </div>
+
+        <div class="field"><label for="oAlvo" id="oAlvoLbl">Quanto quer juntar</label><div class="money"><span>R$</span><input id="oAlvo" name="valor_alvo" required inputmode="decimal" placeholder="0,00"></div></div>
+        <div class="field"><label for="oInicial">Já tenho guardado</label><div class="money"><span>R$</span><input id="oInicial" name="valor_inicial" inputmode="decimal" placeholder="0,00"></div></div>
+
+        <div class="full">
+          <div class="segmentos" id="segModoObj">
+            <button type="button" data-m="aporte" class="on">Definir quanto guardo por mês</button>
+            <button type="button" data-m="prazo">Definir quando quero chegar</button>
+          </div>
+        </div>
+        <div class="field" id="oAporteField"><label for="oAporte">Guardar por mês</label><div class="money"><span>R$</span><input id="oAporte" name="aporte_mensal" inputmode="decimal" placeholder="0,00"></div></div>
+        <div class="field" id="oPrazoField" hidden><label for="oPrazo">Quero chegar até</label><input id="oPrazo" name="prazo" type="month"></div>
+        <div class="field"><label for="oInicio">Começar em</label><input id="oInicio" name="inicio" type="month" required></div>
+        <div class="full previsao" id="oPrevisao" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close>Cancelar</button>
+      <button type="submit" class="btn primary">Salvar objetivo</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal: meta de gasto -->
+<dialog id="dlgMeta" class="medio">
+  <form id="formMetaGasto">
+    <div class="body">
+      <h3 id="metaTitulo">Nova meta de gasto</h3>
+      <p class="lead">Um teto mensal para um tipo de gasto. O app soma o que bate com a categoria ou com as palavras do extrato.</p>
+      <input type="hidden" name="id">
+      <div class="presets" id="metaPresets" aria-label="Sugestões"></div>
+      <div class="form-grid">
+        <div class="field"><label for="mNome">Nome</label><input id="mNome" name="nome" required placeholder="Ex.: Combustível"></div>
+        <div class="field"><label for="mValor">Meta por mês</label><div class="money"><span>R$</span><input id="mValor" name="valor" required inputmode="decimal" placeholder="1.100,00"></div></div>
+        <div class="field full"><label for="mCat">Categoria</label><select id="mCat" name="categoria"></select></div>
+        <div class="field full"><label for="mPalavras">Palavras do extrato</label><input id="mPalavras" name="palavras" placeholder="posto, shell, ipiranga, combustível"><small>Separe por vírgula. Basta uma aparecer na descrição. Se escolher categoria e palavras, valem as duas juntas.</small></div>
+        <div class="full previsao" id="mPrevisao" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="foot">
+      <button type="button" class="btn ghost" data-close>Cancelar</button>
+      <button type="submit" class="btn primary">Salvar meta</button>
     </div>
   </form>
 </dialog>

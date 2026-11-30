@@ -7,7 +7,7 @@
     document.getElementById('texto').textContent = 'Todos os seus dados foram apagados do nosso banco. Obrigado por ter usado o Controle Pessoal.';
     document.getElementById('passos').hidden = true;
     const cta = document.getElementById('ctaObrigado');
-    cta.textContent = 'Voltar ao início'; cta.href = '/';
+    cta.querySelector('span').textContent = 'Voltar ao início'; cta.href = '/';
     return;
   }
   window.addEventListener('load', () => window.evento && window.evento('cadastro_concluido'));

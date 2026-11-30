@@ -2,82 +2,131 @@
 <html lang="pt-BR">
 <head>
 <title>Controle Pessoal · Saiba quanto você pode gastar no mês</title>
-<meta name="description" content="Controle de gastos pessoais com projeção mensal, cartões de crédito e faturas, importação de extrato bancário e dicas automáticas. Grátis e com seus dados protegidos.">
+<meta name="description" content="Controle de gastos pessoais com projeção mensal, cartões e faturas, importação de extrato, objetivos de economia com preço pesquisado na web e metas de gasto. Grátis.">
 <meta property="og:title" content="Controle Pessoal · Saiba quanto você pode gastar no mês">
-<meta property="og:description" content="Projeção mensal, cartões e faturas, importação de extrato e dicas automáticas para organizar suas finanças.">
+<meta property="og:description" content="Projeção mensal, cartões e faturas, extrato importado, objetivos e metas de gasto para organizar suas finanças.">
 <!-- @include og.html -->
 <!-- @include head.html -->
-<link rel="stylesheet" href="/site.css">
+<!-- @include site-head.html -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Controle Pessoal","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"pt-BR","url":"{{SITE_URL}}/","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
 </head>
 <body class="tem-cta-mobile">
 <!-- @include icones.html -->
 <!-- @include header-site.html -->
 
-<main id="conteudo" style="padding:0;max-width:none">
+<main id="conteudo" style="padding:0;max-width:none;position:relative;z-index:2">
+
   <section class="hero" aria-labelledby="titulo-hero">
     <div class="wrap">
       <div>
-        <div class="eyebrow">Controle de gastos pessoais</div>
-        <h1 id="titulo-hero">Saiba exatamente <span>quanto você pode gastar</span> este mês</h1>
-        <p class="sub">Lance receitas e gastos, cadastre seus cartões e importe o extrato do banco. O app calcula o que sobra, avisa antes de você estourar o limite e projeta os próximos meses.</p>
-        <div class="ctas">
-          <a class="btn green" href="/criar-conta" data-cta="hero">Criar conta grátis</a>
-          <a class="btn secondary" href="#como-funciona">Ver como funciona</a>
+        <span class="selo-topo entra"><i aria-hidden="true"></i>Controle de gastos pessoais</span>
+        <h1 id="titulo-hero" class="entra d1">Saiba quanto você pode gastar <em>hoje</em>.</h1>
+        <p class="sub entra d2">Lance receitas e gastos, cadastre seus cartões e importe o extrato do banco. O app calcula o que sobra, avisa antes de você passar da meta e mostra quanto guardar para chegar nos seus objetivos.</p>
+        <div class="ctas entra d3">
+          <a class="cta-pill" href="/criar-conta" data-cta="hero"><span>Criar conta grátis</span><i aria-hidden="true"><svg><use href="#i-arrow"/></svg></i></a>
+          <a class="link-seta" href="#como-funciona">Ver como funciona <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         </div>
-        <ul class="garantias">
+        <ul class="garantias entra d4">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Grátis</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sem conectar sua conta bancária</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Exporte ou apague seus dados quando quiser</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sem pedir a senha do banco</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Seus dados exportáveis a qualquer hora</li>
         </ul>
       </div>
-      <div class="mock-wrap">
-        <div class="mock" role="img" aria-label="Prévia do painel: disponível para gastar R$ 2.684,50, cerca de R$ 671 por dia; receitas de R$ 6.500, fixos de R$ 2.270 e faturas de R$ 1.150; alertas de gastos no ritmo certo e de mercado 46% acima da média.">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="corpo" aria-hidden="true">
-            <div class="destaque"><small>Disponível para gastar</small><b>R$ 2.684,50</b><span>Cerca de R$ 671,13 por dia nos 4 dias que faltam</span></div>
-            <div class="linha">
-              <div class="mini"><small>Receitas</small><b>R$ 6.500,00</b></div>
-              <div class="mini"><small>Gastos fixos</small><b>R$ 2.270,00</b></div>
-              <div class="mini"><small>Faturas</small><b>R$ 1.150,00</b></div>
+
+      <div class="palco entra d2" role="img" aria-label="Prévia do app: disponível para gastar R$ 2.371,72, cerca de R$ 79 por dia; meta de combustível com R$ 840 de R$ 1.100; objetivo iPhone 16 Pro com R$ 912 por mês até agosto de 2027.">
+        <div class="moldura principal" aria-hidden="true"><div class="nucleo">
+          <div class="app-topo"><i></i><i></i><i></i></div>
+          <div class="app-corpo">
+            <div class="disp"><small>Disponível para gastar</small><b>R$ 2.371,72</b><span>Cerca de R$ 79 por dia até o fim do mês</span></div>
+            <div class="minis">
+              <div class="mini"><small>Receitas</small><b>R$ 8.500,00</b></div>
+              <div class="mini"><small>Fixos</small><b>R$ 2.430,00</b></div>
+              <div class="mini"><small>Faturas</small><b>R$ 420,00</b></div>
             </div>
-            <div class="alertas">
-              <div class="al ok"><b>Gastos no ritmo certo</b>Projeção de R$ 995 até o fim do mês, dentro do limite.</div>
-              <div class="al av"><b>Mercado subiu 46%</b>Sua média dos últimos meses é R$ 425.</div>
+            <div class="linhas-app">
+              <div class="la"><span class="avt" style="background:#e8eefb;color:#1d5fd1">T</span><div><b>Posto Shell</b><small>Ontem · Transporte</small></div><em>− R$ 310,00</em></div>
+              <div class="la"><span class="avt" style="background:#e3f6f0;color:#0b7f63">M</span><div><b>Mercado Extra</b><small>Sex., 20 nov · Mercado</small></div><em>− R$ 620,50</em></div>
             </div>
           </div>
-        </div>
-        <div class="flutua" aria-hidden="true"><span class="ic"><svg><use href="#i-upload"/></svg></span><div><b>Extrato importado</b><br>48 itens organizados</div></div>
+        </div></div>
+        <div class="moldura flutuante f-meta" aria-hidden="true"><div class="nucleo">
+          <h4>Combustível <span>meta do mês</span></h4>
+          <div class="f-barra"><i style="width:76%"></i></div>
+          <p><b>R$ 840</b> de R$ 1.100 · restam R$ 260</p>
+        </div></div>
+        <div class="moldura flutuante f-obj" aria-hidden="true"><div class="nucleo">
+          <h4>iPhone 16 Pro <span>até ago/27</span></h4>
+          <div class="f-linha">
+            <svg class="anel" viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="19" fill="none" stroke="#eef1f5" stroke-width="6"/><circle cx="24" cy="24" r="19" fill="none" stroke="#12a37f" stroke-width="6" stroke-linecap="round" stroke-dasharray="36 120" transform="rotate(-90 24 24)"/></svg>
+            <div><b>R$ 912</b><p>por mês · preço médio na web</p></div>
+          </div>
+        </div></div>
       </div>
     </div>
   </section>
 
   <section class="secao" id="recursos" aria-labelledby="titulo-recursos">
     <div class="wrap">
-      <div class="centro">
-        <div class="eyebrow">Recursos</div>
-        <h2 id="titulo-recursos">Tudo o que você precisa para fechar o mês no azul</h2>
-        <p class="lead">Feito para quem quer clareza sem planilha complicada.</p>
-      </div>
-      <div class="recursos">
-        <article class="card recurso"><div class="ic azul" aria-hidden="true"><svg><use href="#i-trend"/></svg></div><h3>Projeção mensal</h3><p>Receitas menos fixos, faturas e sua meta de poupança: você vê na hora quanto ainda pode gastar e quanto por dia.</p></article>
-        <article class="card recurso"><div class="ic verde" aria-hidden="true"><svg><use href="#i-card"/></svg></div><h3>Cartões e faturas</h3><p>Cadastre fechamento e vencimento. Compras parceladas são divididas sozinhas entre as próximas faturas.</p></article>
-        <article class="card recurso"><div class="ic ciano" aria-hidden="true"><svg><use href="#i-upload"/></svg></div><h3>Importação de extrato</h3><p>Envie o arquivo OFX ou CSV do banco. O app categoriza cada linha, ignora duplicados e aprende com suas correções.</p></article>
-        <article class="card recurso"><div class="ic verde" aria-hidden="true"><svg><use href="#i-bulb"/></svg></div><h3>Dicas automáticas</h3><p>Alertas quando o ritmo de gastos sobe, quando uma categoria passa da média e quando uma conta está para vencer.</p></article>
-        <article class="card recurso"><div class="ic azul" aria-hidden="true"><svg><use href="#i-target"/></svg></div><h3>Metas e limites</h3><p>Defina quanto quer guardar e um limite por categoria. O app compara com a regra 50/30/20.</p></article>
-        <article class="card recurso"><div class="ic ciano" aria-hidden="true"><svg><use href="#i-shield"/></svg></div><h3>Seus dados protegidos</h3><p>Cada conta só enxerga os próprios dados, com isolamento direto no banco. Sem acesso à sua conta bancária.</p></article>
+      <span class="selo-topo revela"><i aria-hidden="true"></i>Recursos</span>
+      <h2 id="titulo-recursos" class="titulo-secao revela r2">Um painel que pensa no mês inteiro, não só no gasto de hoje</h2>
+      <p class="lead revela r3">Fixos, faturas, parcelas e objetivos entram na conta antes de você ver o que pode gastar.</p>
+
+      <div class="bento">
+        <article class="moldura b-proj revela"><div class="nucleo">
+          <div class="ic-b" aria-hidden="true"><svg><use href="#i-trend"/></svg></div>
+          <h3>Projeção dos próximos meses</h3>
+          <p>Receitas menos fixos, faturas, parcelas já assumidas e o que você reserva para seus objetivos. Você vê quanto sobra em cada mês antes de ele começar.</p>
+          <div class="meses" role="img" aria-label="Exemplo de projeção: sobra de R$ 2.371 em novembro, R$ 2.908 em dezembro, R$ 3.188 em janeiro e fevereiro.">
+            <div class="pmes" aria-hidden="true"><small>Nov/26</small><b>R$ 2.371</b><div class="tira"><i class="t1" style="width:30%"></i><i class="t2" style="width:6%"></i><i class="t3" style="width:16%"></i><i class="t4" style="width:22%"></i></div></div>
+            <div class="pmes" aria-hidden="true"><small>Dez/26</small><b>R$ 2.908</b><div class="tira"><i class="t1" style="width:30%"></i><i class="t2" style="width:8%"></i><i class="t3" style="width:7%"></i><i class="t4" style="width:22%"></i></div></div>
+            <div class="pmes" aria-hidden="true"><small>Jan/27</small><b>R$ 3.188</b><div class="tira"><i class="t1" style="width:30%"></i><i class="t2" style="width:5%"></i><i class="t3" style="width:7%"></i><i class="t4" style="width:22%"></i></div></div>
+            <div class="pmes" aria-hidden="true"><small>Fev/27</small><b>R$ 3.188</b><div class="tira"><i class="t1" style="width:30%"></i><i class="t2" style="width:5%"></i><i class="t3" style="width:7%"></i><i class="t4" style="width:22%"></i></div></div>
+          </div>
+        </div></article>
+
+        <article class="moldura b-obj revela r2"><div class="nucleo">
+          <div class="ic-b" aria-hidden="true"><svg><use href="#i-piggy"/></svg></div>
+          <h3>Objetivos com ponto de chegada</h3>
+          <p>Diga quanto quer juntar e quanto guarda por mês, ou até quando quer chegar lá. Para compras, o app pesquisa o preço médio do item na web.</p>
+          <div class="alvo" aria-hidden="true">
+            <div class="alvo-l"><span>Reserva de emergência</span><b>ago/28</b></div>
+            <div class="alvo-l"><span>PlayStation 5</span><b>R$ 623/mês</b></div>
+            <div class="alvo-preco"><svg><use href="#i-search"/></svg>Preço típico: R$ 4.987 em 11 ofertas</div>
+          </div>
+        </div></article>
+
+        <article class="moldura b-meta revela"><div class="nucleo">
+          <div class="ic-b" aria-hidden="true"><svg><use href="#i-gauge"/></svg></div>
+          <h3>Metas de gasto pelo extrato</h3>
+          <p>R$ 1.100 de combustível, R$ 120 de delivery: o app soma o que bate no extrato e nos cartões e avisa no ritmo, não no fim do mês.</p>
+        </div></article>
+
+        <article class="moldura b-cart revela r2"><div class="nucleo">
+          <div class="ic-b" aria-hidden="true"><svg><use href="#i-card"/></svg></div>
+          <h3>Cartões e faturas</h3>
+          <p>Fechamento e vencimento de cada cartão. Parcelas divididas sozinhas entre as próximas faturas.</p>
+        </div></article>
+
+        <article class="moldura b-imp revela r3"><div class="nucleo">
+          <div class="ic-b" aria-hidden="true"><svg><use href="#i-upload"/></svg></div>
+          <h3>Extrato importado e organizado</h3>
+          <p>OFX ou CSV de qualquer banco. Categoria automática, sem duplicar e aprendendo com suas correções.</p>
+        </div></article>
       </div>
     </div>
   </section>
 
-  <section class="secao faixa" id="como-funciona" aria-labelledby="titulo-como">
-    <div class="wrap">
-      <div class="eyebrow">Como funciona</div>
-      <h2 id="titulo-como">Comece em menos de 5 minutos</h2>
+  <section class="secao" id="como-funciona" aria-labelledby="titulo-como">
+    <div class="wrap passos-grid">
+      <div class="fixo">
+        <span class="selo-topo revela"><i aria-hidden="true"></i>Como funciona</span>
+        <h2 id="titulo-como" class="titulo-secao revela r2">Comece em menos de cinco minutos</h2>
+        <p class="lead revela r3">Três passos e o painel já mostra quanto você pode gastar e quanto guardar.</p>
+      </div>
       <ol class="passos">
-        <li><h3>Cadastre a renda e os fixos</h3><p>Salário, aluguel, contas e assinaturas entram sozinhos todo mês.</p></li>
-        <li><h3>Importe o extrato e os cartões</h3><p>Baixe o OFX ou CSV no app do banco e envie. Tudo chega organizado por categoria.</p></li>
-        <li><h3>Acompanhe o painel</h3><p>Veja quanto pode gastar, as faturas que estão vindo e a projeção dos próximos meses.</p></li>
+        <li class="revela"><div><h3>Cadastre a renda e os fixos</h3><p>Salário, aluguel, contas e assinaturas entram sozinhos todo mês.</p></div></li>
+        <li class="revela r2"><div><h3>Importe o extrato e os cartões</h3><p>Baixe o OFX ou CSV no app do banco e envie. Tudo chega organizado por categoria, sem duplicar.</p></div></li>
+        <li class="revela r3"><div><h3>Defina objetivos e metas</h3><p>Diga para que quer guardar e quanto quer gastar com cada coisa. O painel acompanha e avisa.</p></div></li>
       </ol>
     </div>
   </section>
@@ -85,43 +134,48 @@
   <section class="secao" id="seguranca" aria-labelledby="titulo-seg">
     <div class="wrap seg">
       <div>
-        <div class="eyebrow">Segurança e privacidade</div>
-        <h2 id="titulo-seg">Seus números são só seus</h2>
+        <span class="selo-topo revela"><i aria-hidden="true"></i>Segurança e privacidade</span>
+        <h2 id="titulo-seg" class="titulo-secao revela r2">Seus números são só seus</h2>
         <ul>
-          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><div><b>Isolamento por conta no banco de dados</b><span>Regras de segurança no próprio Postgres garantem que cada usuário só acesse as próprias linhas.</span></div></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Senhas com criptografia forte</b><span>Guardamos só um hash da sua senha. Nem nós conseguimos vê-la.</span></div></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Você no controle</b><span>Exporte tudo em um clique ou apague sua conta e todos os dados a qualquer momento.</span></div></li>
+          <li class="revela"><span class="ic-b" aria-hidden="true"><svg><use href="#i-fingerprint"/></svg></span><div><b>Isolamento por conta no banco de dados</b><span>Regras no próprio Postgres garantem que cada usuário só acesse as próprias linhas.</span></div></li>
+          <li class="revela r2"><span class="ic-b" aria-hidden="true"><svg><use href="#i-lock"/></svg></span><div><b>Senhas guardadas só como hash</b><span>Nem nós conseguimos ver sua senha.</span></div></li>
+          <li class="revela r3"><span class="ic-b" aria-hidden="true"><svg><use href="#i-check"/></svg></span><div><b>Você no controle</b><span>Exporte tudo em um clique ou apague a conta e todos os dados quando quiser.</span></div></li>
         </ul>
       </div>
-      <div class="cofre" role="img" aria-label="Resumo das proteções: conexão HTTPS, senha com hash scrypt, isolamento por usuário no banco e limite de tentativas de login">
-        <div class="l" aria-hidden="true"><span>Conexão</span><b>HTTPS</b></div>
-        <div class="l" aria-hidden="true"><span>Senha</span><b>Hash scrypt</b></div>
-        <div class="l" aria-hidden="true"><span>Dados no banco</span><b>Isolados por usuário</b></div>
-        <div class="l" aria-hidden="true"><span>Tentativas de login</span><b>Limitadas</b></div>
+      <div class="moldura cofre revela r2" role="img" aria-label="Resumo das proteções: conexão HTTPS, senha com hash scrypt, dados isolados por usuário e tentativas de login limitadas">
+        <div class="nucleo" aria-hidden="true">
+          <div class="l"><span><svg><use href="#i-lock"/></svg>Conexão</span><b>HTTPS</b></div>
+          <div class="l"><span><svg><use href="#i-fingerprint"/></svg>Senha</span><b>Hash scrypt</b></div>
+          <div class="l"><span><svg><use href="#i-shield"/></svg>Dados no banco</span><b>Isolados por usuário</b></div>
+          <div class="l"><span><svg><use href="#i-gauge"/></svg>Tentativas de login</span><b>Limitadas</b></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="secao faixa" id="perguntas" aria-labelledby="titulo-faq">
-    <div class="wrap centro">
-      <div class="eyebrow">Perguntas frequentes</div>
-      <h2 id="titulo-faq">Dúvidas comuns</h2>
-      <div class="faq">
-        <details><summary>Preciso informar a senha do meu banco?</summary><p>Não. Você baixa o extrato (OFX ou CSV) no app ou site do seu banco e envia o arquivo. Não pedimos nem guardamos senhas bancárias.</p></details>
-        <details><summary>Quais bancos são compatíveis?</summary><p>Qualquer banco que exporte OFX, que é o padrão da maioria (Itaú, Bradesco, Santander, Banco do Brasil, Caixa, Inter, Nubank e outros). Arquivos CSV também funcionam: o app reconhece as colunas e você confere antes de importar.</p></details>
-        <details><summary>Como o app calcula quanto posso gastar?</summary><p>Somamos suas receitas do mês e subtraímos os gastos fixos, as faturas de cartão que vencem no mês e sua meta de poupança. O que sobra é o limite para gastos do dia a dia.</p></details>
-        <details><summary>Importar o mesmo extrato duas vezes duplica os gastos?</summary><p>Não. Cada movimentação recebe uma identificação; o que já foi importado aparece marcado e fica de fora.</p></details>
-        <details><summary>Posso apagar meus dados?</summary><p>Sim. Em Metas, você exporta um backup completo ou exclui sua conta. A exclusão apaga todos os seus dados de forma definitiva.</p></details>
+  <section class="secao" id="perguntas" aria-labelledby="titulo-faq">
+    <div class="wrap faq-grid">
+      <div>
+        <span class="selo-topo revela"><i aria-hidden="true"></i>Perguntas frequentes</span>
+        <h2 id="titulo-faq" class="titulo-secao revela r2">O que as pessoas perguntam antes de começar</h2>
       </div>
+      <dl class="faq-lista">
+        <div class="revela"><dt>Preciso informar a senha do meu banco?</dt><dd>Não. Você baixa o extrato (OFX ou CSV) no app do banco e envia o arquivo. Não pedimos nem guardamos senhas bancárias.</dd></div>
+        <div class="revela r2"><dt>Quais bancos funcionam?</dt><dd>Qualquer banco que exporte OFX, o padrão da maioria: Itaú, Bradesco, Santander, Banco do Brasil, Caixa, Inter, Nubank e outros. CSV também funciona.</dd></div>
+        <div class="revela"><dt>Como o app calcula quanto posso gastar?</dt><dd>Receitas do mês menos fixos, faturas que vencem no mês e o que você reserva para seus objetivos. O resto é o limite para o dia a dia.</dd></div>
+        <div class="revela r2"><dt>De onde vem o preço dos itens que quero comprar?</dt><dd>Da busca em um comparador de preços brasileiro. Mostramos o preço típico, a faixa e as ofertas encontradas, e você decide o valor da meta.</dd></div>
+        <div class="revela"><dt>Importar o mesmo extrato duas vezes duplica?</dt><dd>Não. Cada movimentação recebe uma identificação; o que já foi importado aparece marcado e fica de fora.</dd></div>
+        <div class="revela r2"><dt>Posso apagar meus dados?</dt><dd>Sim. Em Ajustes você exporta um backup completo ou exclui a conta, o que apaga tudo de forma definitiva.</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="secao" aria-labelledby="titulo-cta">
+  <section class="secao" aria-labelledby="titulo-cta" style="padding-top:24px">
     <div class="wrap">
-      <div class="cta-final">
-        <h2 id="titulo-cta">Comece hoje a fechar o mês no azul</h2>
-        <p>Crie sua conta grátis e, em poucos minutos, veja quanto você realmente pode gastar.</p>
-        <a class="btn green" href="/criar-conta" data-cta="rodape">Criar conta grátis</a>
+      <div class="cta-final revela">
+        <h2 id="titulo-cta">Feche o próximo mês sabendo para onde vai cada real</h2>
+        <p>Crie sua conta grátis e veja, em poucos minutos, quanto você realmente pode gastar.</p>
+        <a class="cta-pill claro" href="/criar-conta" data-cta="rodape"><span>Criar conta grátis</span><i aria-hidden="true"><svg><use href="#i-arrow"/></svg></i></a>
       </div>
     </div>
   </section>
