@@ -653,3 +653,45 @@ dialog.medio{width:min(680px,calc(100vw - 32px))}
   #fatLista .item{padding:10px 6px}
   .total-linha{padding:12px 14px}
 }
+
+/* ===== Objetivos e formulários no celular ===== */
+@media (max-width:760px){
+  /* formulários de objetivo, meta e importação: ocupam a tela e não vazam */
+  dialog.medio,dialog.wide{width:100vw;max-width:100vw}
+  dialog .form-grid>*{min-width:0}
+  dialog .segmentos{display:flex;width:100%}
+  dialog .segmentos button{flex:1 1 0;min-width:0;white-space:normal;height:auto;min-height:38px;padding:7px 10px;justify-content:center;text-align:center;line-height:1.25}
+  dialog .linha-form .field{flex:1 1 100%}
+  .presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}
+  .preset{flex:none}
+  .preco-card .pc-acoes .btn{flex:1}
+
+  /* aba Objetivos */
+  #tab-objetivos .acoes-topo{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  #tab-objetivos .acoes-topo .btn{height:40px;font-size:14px;padding:0 10px}
+  #tab-objetivos .page-head p{font-size:15px}
+  .resumo-faixa .tile{padding:12px 14px}
+  .resumo-faixa .tile b{font-size:19px}
+  .secao-app{margin-top:22px}
+  .secao-h{gap:4px 10px}
+  .secao-h small{font-size:13px}
+  .obj-grade,.meta-grade{gap:12px}
+  .obj-card{border-radius:20px}
+  .obj-card>*{margin-inline:8px}
+  .obj-card .oc-top{margin-top:10px}
+  .oc-ic{width:40px;height:40px;border-radius:12px}
+  .oc-tit h3{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;line-height:1.25}
+  .oc-menu{opacity:1}
+  .oc-progresso{gap:12px;margin-top:14px}
+  .oc-anel,.oc-anel svg{width:64px;height:64px}
+  .oc-anel b{font-size:14px}
+  .oc-num b{font-size:21px}
+  .oc-plano{margin-top:12px}
+  .oc-plano>div{padding:9px 11px}
+  .oc-acao{margin:12px 4px 4px!important}
+  .meta-card{padding:16px;border-radius:20px;gap:10px}
+  .mt-top h3{font-size:16px}
+  .mt-filtro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .mt-valores b{font-size:22px}
+  .chip-info{font-size:12.5px}
+}
