@@ -4,8 +4,12 @@
   const erro = $('#erro');
   const mostrarErro = m => { erro.textContent = m; erro.hidden = !m; if (m) erro.scrollIntoView({ block: 'nearest' }); };
 
+  // ?volta=/empresa?convite=... leva de volta após entrar ou criar a conta. Só aceita endereço deste site.
+  const volta = (() => { const v = new URLSearchParams(location.search).get('volta'); try { const u = new URL(v, location.origin); return v && u.origin === location.origin ? u.href : null; } catch { return null; } })();
+  if (volta) document.querySelectorAll('a[href="/criar-conta"],a[href="/entrar"]').forEach(a => { a.href += '?volta=' + encodeURIComponent(volta); });
+
   // Já logado? vai direto para o app.
-  fetch('/api/auth').then(r => r.json()).then(j => { if (j.usuario) location.replace('/app'); }).catch(() => {});
+  fetch('/api/auth').then(r => r.json()).then(j => { if (j.usuario) location.replace(volta || '/app'); }).catch(() => {});
 
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-ver-senha]'); if (!b) return;
@@ -29,8 +33,7 @@
   if (fe) fe.onsubmit = e => {
     e.preventDefault();
     if (!fe.email.value || !fe.senha.value) return mostrarErro('Preencha e-mail e senha.');
-    const volta = new URLSearchParams(location.search).get('volta');
-    enviar(fe, { acao: 'entrar', email: fe.email.value, senha: fe.senha.value }, volta && volta.startsWith('/') && !volta.startsWith('//') ? volta : '/app');
+    enviar(fe, { acao: 'entrar', email: fe.email.value, senha: fe.senha.value }, volta || '/app');
   };
 
   const fc = $('#formCriar');
@@ -49,7 +52,7 @@
       const s = fc.senha.value;
       if (s.length < 8 || !/[a-zA-Z]/.test(s) || !/\d/.test(s)) return mostrarErro('A senha precisa ter pelo menos 8 caracteres, com letras e números.');
       if (!$('#aceite').checked) return mostrarErro('Para continuar, aceite os Termos de Uso e a Política de Privacidade.');
-      enviar(fc, { acao: 'criar', nome: fc.nome.value, email: fc.email.value, senha: s, aceite: true }, '/obrigado');
+      enviar(fc, { acao: 'criar', nome: fc.nome.value, email: fc.email.value, senha: s, aceite: true }, volta || '/obrigado');
     };
   }
 })();

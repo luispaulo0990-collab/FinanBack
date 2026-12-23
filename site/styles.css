@@ -23,6 +23,10 @@ h1,h2,h3{font-family:var(--display);margin:0;font-weight:600;text-wrap:balance}
 .tab-n,td,.kpi .v{font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 
+/* Troca entre Pessoal e Empresas */
+.produtos{background:var(--secondary);color:#fff;display:flex;justify-content:center;gap:20px;font-size:14px;padding:6px 24px 0}
+.produtos a{color:var(--ink-300)}.produtos a:hover{color:#fff}.produtos span{font-weight:600}
+
 /* Barra superior */
 header.app{position:sticky;top:0;z-index:30;background:var(--secondary);border-bottom:2px solid var(--green)}
 header.app .in{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:20px;min-height:var(--header-h);padding:0 24px;max-width:1440px;margin:0 auto}

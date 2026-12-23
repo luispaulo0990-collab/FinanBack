@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<title>Finanback Empresas</title>
+<meta name="description" content="Receitas, despesas, projeções, fechamento e guias de imposto da sua empresa.">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/empresa.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<p id="carregando" class="centro" role="status">Carregando sua empresa…</p>
+<main id="entrada" class="entrada" hidden></main>
+
+<div id="app" class="casca" hidden>
+  <header class="lado">
+    <a class="marca" href="/empresa">Finanback <span>Empresas</span></a>
+    <nav aria-label="Seções">
+      <button data-tab="visao">Visão</button>
+      <button data-tab="controle">Controle</button>
+      <button data-tab="projecoes">Projeções</button>
+      <button data-tab="fechamento">Fechamento</button>
+      <button data-tab="fiscal">Fiscal</button>
+      <button data-tab="empresa">Empresa</button>
+    </nav>
+    <div class="pe"><strong id="nomeEmpresa"></strong><span id="nomeEu"></span><a href="/app">Finanças pessoais</a><button class="link" data-act="sair">Sair</button></div>
+  </header>
+  <main id="conteudo">
+    <div class="topo">
+      <h1 id="titulo"></h1>
+      <div class="mes" id="mes"><button data-act="mes" data-n="-1" aria-label="Mês anterior">‹</button><strong id="mesNome" aria-live="polite"></strong><button data-act="mes" data-n="1" aria-label="Próximo mês">›</button></div>
+      <div class="acoes" id="acoes"></div>
+    </div>
+    <div id="tela"></div>
+  </main>
+</div>
+
+<dialog id="dlg"><form id="dlgForm" novalidate><h2 id="dlgTitulo"></h2><div id="dlgCorpo"></div><p class="erro" id="dlgErro" role="alert" hidden></p><div class="botoes"><button type="button" class="btn" data-act="fecharDlg">Cancelar</button><button type="submit" class="btn forte" id="dlgOk">Salvar</button></div></form></dialog>
+<div id="avisos" class="avisos" role="status" popover="manual"></div>
+<script src="/importar.js" defer></script>
+<script src="/empresa-calc.js" defer></script>
+<script src="/empresa.js" defer></script>
+</body>
+</html>

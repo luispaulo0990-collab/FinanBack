@@ -2,6 +2,8 @@
 
 Controle de gastos pessoais: projeção mensal de quanto você pode gastar, cartões de crédito e faturas, importação de extrato (OFX/CSV) com categorização automática, objetivos de economia (reserva ou compra, com preço médio pesquisado na web), metas de gasto comparadas com o extrato e dicas.
 
+Inclui o **Finanback Empresas** (`/empresa`): contas a pagar e receber, centros de custo, projeção de caixa, fechamento com DRE, guias de imposto e importação de NF-e, com equipe e permissões.
+
 ## Estrutura
 
 | Pasta | O que tem |
@@ -19,7 +21,7 @@ npm install
 npm run dev
 ```
 
-`npm test` confere a leitura do lançamento rápido e o fechamento do mês.
+`npm test` confere a leitura do lançamento rápido, o fechamento do mês e, na área de empresas, impostos, projeção, permissões e isolamento.
 
 Abra http://localhost:3000. Sem `DATABASE_URL`, os dados ficam em `.data/` (Postgres local, PGlite).
 
@@ -27,7 +29,7 @@ Não use o banco de produção para testes. Para testar com a Neon, crie uma bra
 
 ## Páginas
 
-`/` landing · `/criar-conta` · `/entrar` · `/obrigado` · `/app` (painel) · `/privacidade` · `/termos` · 404 personalizada.
+`/` landing · `/criar-conta` · `/entrar` · `/obrigado` · `/app` (painel) · `/empresa` (Finanback Empresas) · `/privacidade` · `/termos` · 404 personalizada.
 
 ## API
 
@@ -36,6 +38,7 @@ Não use o banco de produção para testes. Para testar com a Neon, crie uma bra
 | `/api/auth` | GET / POST | Sessão atual; `entrar`, `criar`, `sair`, `trocarSenha`, `excluirConta` |
 | `/api/estado` | GET | Todos os dados do usuário (com ETag / 304) |
 | `/api/acao` | POST | `{ acao, dados }`: lançamentos, recorrentes, cartões, compras, faturas, importação, objetivos e aportes, metas de gasto, fechamento do mês, backup |
+| `/api/empresa` | GET / POST | Dados da empresa; `{ acao, dados }`: contas, baixas, notas, guias, comprovantes, fechamento e equipe. `GET ?comprovante=<id>` baixa o arquivo |
 | `/api/preco?q=` | GET | Preço típico de um item (mediana, faixa e ofertas) a partir do Buscapé. 15 buscas a cada 10 min por usuário |
 | `/api/admin` | GET | Últimos erros e números gerais (só administrador) |
 | `/api/log` | POST | Erros de JavaScript do navegador |
@@ -46,9 +49,14 @@ Não use o banco de produção para testes. Para testar com a Neon, crie uma bra
 - **Autenticação no Neon:** usuários e sessões ficam em tabelas do Postgres. Senha com hash scrypt; sessão em cookie `__Host-`, `HttpOnly`, `Secure`, `SameSite=Lax`, revogável (sessões apagadas ao trocar senha ou sair).
 - **Permissões:** papéis `usuario` e `admin` (o primeiro cadastro vira admin e vê a aba Logs).
 - **RLS:** toda tabela de dados tem `user_id` e Row Level Security forçada. Cada requisição roda numa transação com `app.user_id` definido e com o papel restrito `cp_app`, que não acessa as tabelas de autenticação.
+- **Empresas:** as tabelas `emp_*` têm RLS por `app.empresa_id`. O papel (`dono`, `financeiro`, `leitura`) é conferido no servidor a cada requisição. `emp_membros` e `emp_convites` ficam fora da RLS e são filtradas por empresa em `lib/empresa.js`. O histórico não aceita alteração pelo app.
 - **Rate limit:** guardado no Postgres (vale para todas as instâncias): login 8 tentativas/15 min por e-mail e 20 por IP; cadastro 5/h por IP; API 240/min por usuário; importação 20/h.
 - **CSRF:** cookies `SameSite=Lax` + checagem de `Origin` em toda requisição que altera dados.
 - **Cabeçalhos:** CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` (em `vercel.json`).
+
+## Impostos (revisar todo ano)
+
+As regras ficam em `site/empresa-calc.js`: anexos do Simples (LC 123 e LC 214, vigência 2027–2028), Lucro Presumido com o acréscimo da LC 224/2025 e CBS de 10,4% + IBS de 0,1% para 2027 (Resolução do Senado 61/2026). O Senado redefine a CBS a cada ano: atualize `CBS` e `IBS`. São estimativas; a apuração é do contador.
 
 ## Cache, CDN e escala
 

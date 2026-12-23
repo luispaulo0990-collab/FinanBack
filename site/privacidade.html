@@ -29,10 +29,12 @@
     <tbody>
       <tr><td>Nome, e-mail e senha (guardada só como hash)</td><td>Criar e proteger sua conta</td><td>Execução de contrato</td></tr>
       <tr><td>Receitas, gastos, cartões, faturas, categorias e metas que você cadastra ou importa</td><td>Calcular sua projeção mensal e mostrar dicas</td><td>Execução de contrato</td></tr>
+      <tr><td>No Finanback Empresas: dados da empresa (CNPJ, regime, folha total), contas, notas fiscais, comprovantes, nome e documento de clientes e fornecedores, e-mail de pessoas convidadas</td><td>Controlar contas, estimar impostos e dar acesso à equipe</td><td>Execução de contrato</td></tr>
       <tr><td>Endereço IP, navegador, data e hora de acesso</td><td>Segurança, prevenção de fraude, limite de tentativas e registro de erros</td><td>Legítimo interesse e obrigação legal (Marco Civil da Internet)</td></tr>
       <tr><td>Estatísticas anônimas de visita</td><td>Entender o uso do site e melhorá-lo</td><td>Consentimento (só se você aceitar)</td></tr>
     </tbody>
   </table></div>
+  <p>No Finanback Empresas, o que você lança fica visível para toda a equipe da empresa, e o histórico mostra quem fez cada alteração. Se você apagar sua conta, os dados continuam com a empresa enquanto ela tiver outras pessoas.</p>
   <p>Não pedimos nem guardamos senhas bancárias. Os arquivos de extrato são lidos no seu navegador; só as linhas que você escolhe importar são enviadas e salvas.</p>
   <p>Quando você pesquisa o preço de um item para um objetivo de compra, nosso servidor envia só o texto pesquisado (por exemplo, “iPhone 16 128GB”) ao comparador de preços Buscapé. Nenhum dado seu vai junto.</p>
 
@@ -50,7 +52,7 @@
   <ul>
     <li>Conexão sempre criptografada (HTTPS).</li>
     <li>Senhas guardadas apenas como hash scrypt com sal aleatório.</li>
-    <li>Isolamento por usuário no banco (Row Level Security): cada conta só acessa as próprias linhas.</li>
+    <li>Isolamento no banco (Row Level Security): cada conta, ou empresa, só acessa as próprias linhas.</li>
     <li>Limite de tentativas de login e de uso da API para impedir abuso.</li>
     <li>Registro de erros para corrigir falhas rapidamente.</li>
   </ul>
