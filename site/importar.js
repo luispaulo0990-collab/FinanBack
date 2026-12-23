@@ -10,9 +10,9 @@ window.Importador = (() => {
     [/salario|folha de pag|proventos|pagto sal|pgto sal|remuneracao/, 'Salário'],
     [/netflix|spotify|prime video|amazon prime|disney|hbo|max\.com|globoplay|youtube|deezer|apple\.com|icloud|google (one|storage)|chatgpt|openai|anthropic|claude\.ai|microsoft|adobe|paramount|crunchyroll|tinder|gympass|wellhub|smart ?fit|academia/, 'Assinaturas'],
     [/mercado ?livre|mercadolivre|mercadopago\*?ml|amazon|shopee|aliexpress|magalu|magazine luiza|americanas|casas bahia|shein|renner|riachuelo|c&a|zara|centauro|netshoes|kabum|leroy|tok ?stok|decathlon/, 'Compras'],
-    [/ifood|rappi|ze delivery|restaurante|lanchonete|padaria|burger|pizza|mc ?donald|bk brasil|outback|starbucks|cafeteria|churrascaria|sushi|bar e |acai|subway|habib|giraffas|spoleto|coco bambu/, 'Alimentação'],
+    [/ifood|rappi|ze delivery|restaurante|lanchonete|padaria|almoco|jantar|lanche|burger|pizza|mc ?donald|bk brasil|outback|starbucks|cafeteria|churrascaria|sushi|bar e |acai|subway|habib|giraffas|spoleto|coco bambu/, 'Alimentação'],
     [/supermerc|mercado|carrefour|assai|atacad|pao de acucar|hortifruti|sams club|sonda|zaffari|savegnago|condor|angeloni|bistek|guanabara|mambo|oba hort|st marche|dia brasil|hiper/, 'Mercado'],
-    [/uber|99 ?(app|pop|taxi|tecnologia)|cabify|posto|shell|ipiranga|petrobras|br mania|combustivel|estacionamento|estapar|sem parar|conectcar|veloe|move mais|metro|onibus|bilhete unico|top up|recarga transporte|pedagio|localiza|movida|unidas/, 'Transporte'],
+    [/uber|99 ?(app|pop|taxi|tecnologia)|cabify|posto|shell|ipiranga|petrobras|br mania|combustivel|gasolina|etanol|estacionamento|estapar|sem parar|conectcar|veloe|move mais|metro|onibus|bilhete unico|top up|recarga transporte|pedagio|localiza|movida|unidas/, 'Transporte'],
     [/drogaria|farmacia|drogasil|droga raia|raia|pague menos|panvel|sao joao|hospital|clinica|laborat|unimed|amil|hapvida|sulamerica|bradesco saude|odonto|medic|dentista|psicolog|fisioter|exame/, 'Saúde'],
     [/enel|cemig|sabesp|copel|light s|celesc|coelba|cosern|celpe|equatorial|energisa|neoenergia|energia|agua e esgoto|saneamento|comgas|naturgy|claro|vivo|telefonica|tim s|oi s|net servicos|internet|condominio|iptu|ipva|detran|seguro|porto seguro/, 'Contas'],
     [/aluguel|imobiliaria|quinto ?andar|quintoandar/, 'Moradia'],
@@ -65,6 +65,30 @@ window.Importador = (() => {
     m = s.match(/^(\d{4})(\d{2})(\d{2})/); // OFX: 20261127120000[-3:BRT]
     if (m) return `${m[1]}-${m[2]}-${m[3]}`;
     return null;
+  }
+
+  /** Lançamento em uma linha: "mercado 85,90", "uber 23 ontem", "+500 freela", "farmácia 40 12/12". Null se faltar valor ou descrição. */
+  function lerLinha(txt, hoje) {
+    let s = ' ' + String(txt || '').replace(/r\$/gi, ' ').replace(/\breais\b/gi, ' ').replace(/\s+/g, ' ').trim() + ' ';
+    let data = hoje;
+    const dias = n => new Date(Date.parse(hoje) - n * 864e5).toISOString().slice(0, 10);
+    s = s.replace(/ (hoje|ontem|anteontem) /i, (_, p) => { data = dias({ hoje: 0, ontem: 1, anteontem: 2 }[p.toLowerCase()]); return ' '; });
+    s = s.replace(/ (\d{1,2}\/\d{1,2}(?:\/\d{2,4})?) /, (_, p) => {
+      const ano = Number(hoje.slice(0, 4));
+      data = dataISO(p, ano);
+      if (data && data > hoje && p.split('/').length === 2) data = dataISO(p, ano - 1); // 28/12 digitado em janeiro
+      return ' ';
+    });
+    if (!data || isNaN(Date.parse(data)) || new Date(data).toISOString().slice(0, 10) !== data) return null;
+    const partes = s.trim().split(' '), ehNum = p => /^\+?\d[\d.,]*$/.test(p);
+    const nums = partes.filter(ehNum), bruto = nums.filter(p => /[.,]\d{1,2}$/.test(p)).pop() || nums.pop(); // com centavos vence: "99 pop 23,50"
+    const valor = bruto ? Math.abs(numero(bruto.replace('+', ''))) : NaN;
+    if (!(valor > 0)) return null;
+    partes.splice(partes.lastIndexOf(bruto), 1);
+    const receita = bruto.startsWith('+') || partes[0] === '+' || /^recebi$/i.test(partes[0] || '');
+    const descricao = partes.filter((p, i) => !(i === 0 && (p === '+' || /^recebi$/i.test(p)))).join(' ').trim();
+    if (!descricao) return null;
+    return { tipo: receita ? 'receita' : 'despesa', descricao: descricao[0].toUpperCase() + descricao.slice(1), valor, data };
   }
 
   // ----- leitura do arquivo (UTF-8 ou Windows-1252) -----
@@ -169,5 +193,5 @@ window.Importador = (() => {
     });
   }
 
-  return { lerTexto, parseOFX, linhasCSV, sugerirMapa, aplicarMapa, categorizar, ehPagamentoFatura, comHash, chave, numero, norm };
+  return { lerLinha, lerTexto, parseOFX, linhasCSV, sugerirMapa, aplicarMapa, categorizar, ehPagamentoFatura, comHash, chave, numero, norm };
 })();

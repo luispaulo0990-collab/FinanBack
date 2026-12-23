@@ -19,6 +19,8 @@ npm install
 npm run dev
 ```
 
+`npm test` confere a leitura do lançamento rápido e o fechamento do mês.
+
 Abra http://localhost:3000. Sem `DATABASE_URL`, os dados ficam em `.data/` (Postgres local, PGlite).
 
 Não use o banco de produção para testes. Para testar com a Neon, crie uma branch do banco no painel da Neon e coloque a URL dela em `.env.local` (`DATABASE_URL=...`). Esse arquivo nunca vai para o Git.
@@ -33,7 +35,7 @@ Não use o banco de produção para testes. Para testar com a Neon, crie uma bra
 |---|---|---|
 | `/api/auth` | GET / POST | Sessão atual; `entrar`, `criar`, `sair`, `trocarSenha`, `excluirConta` |
 | `/api/estado` | GET | Todos os dados do usuário (com ETag / 304) |
-| `/api/acao` | POST | `{ acao, dados }`: lançamentos, recorrentes, cartões, compras, faturas, importação, objetivos e aportes, metas de gasto, backup |
+| `/api/acao` | POST | `{ acao, dados }`: lançamentos, recorrentes, cartões, compras, faturas, importação, objetivos e aportes, metas de gasto, fechamento do mês, backup |
 | `/api/preco?q=` | GET | Preço típico de um item (mediana, faixa e ofertas) a partir do Buscapé. 15 buscas a cada 10 min por usuário |
 | `/api/admin` | GET | Últimos erros e números gerais (só administrador) |
 | `/api/log` | POST | Erros de JavaScript do navegador |
