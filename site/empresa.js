@@ -1,6 +1,6 @@
 (() => {
   const C = window.EmpresaCalc, num = window.Importador.numero;
-  let E = null, c = null, tab = 'visao', mk = '', filtro = 'todas', busca = '', varR = 0, varD = 0, enviarDlg = null;
+  let E = null, c = null, tab = 'visao', mk = '', filtro = 'todas', busca = '', varR = 0, varD = 0, enviarDlg = null, tourVisto = false, tourI = 0, TOUR = [];
 
   // ---------- util ----------
   const $ = s => document.querySelector(s);
@@ -34,7 +34,7 @@
   }
   /** Envia uma ação e redesenha. Lança o erro para quem chamou mostrar. */
   async function enviar(acao, dados) { const j = await http('/api/empresa', { acao, dados }); receber(j.estado); return j.resultado; }
-  function receber(e) { E = e; if (E.empresa) { c = C.criar(E); mk ||= E.hoje.slice(0, 7); } desenhar(); }
+  function receber(e) { E = e; if (E.empresa) { c = C.criar(E); mk ||= E.hoje.slice(0, 7); } desenhar(); if (E.empresa && !E.eu.guia.tour && !tourVisto) { tourVisto = true; setTimeout(abrirTour, 500); } }
 
   function dialogo(titulo, corpo, ok, aoEnviar) {
     $('#dlgTitulo').textContent = titulo; $('#dlgCorpo').innerHTML = corpo; $('#dlgOk').textContent = ok; $('#dlgOk').hidden = !aoEnviar; $('#dlgErro').hidden = true;
@@ -114,9 +114,9 @@
   const TELAS = {};
   TELAS.visao = () => {
     const { linhas } = C.projetar(E), atual = E.hoje.slice(0, 7), d = c.dre(mk), tem = E.titulos.some(t => t.competencia === mk), av = avisosDe();
-    const margem = d.receita ? d.lucro / d.receita : 0, saidas = d.custos + d.despesas;
+    const margem = d.receita ? d.lucro / d.receita : 0, saidas = d.custos + d.despesas, passos = primeirosPassos();
     return `<p class="frase">Você tem <b class="${E.caixa < 0 ? 'neg' : ''}">${brl(E.caixa)}</b> em caixa. ${linhas[0].saldo === E.caixa ? 'Nada mais está marcado para este mês.' : `Com o que está marcado, termina ${nomeMes(atual, { month: 'long' })} com <b class="${linhas[0].saldo < 0 ? 'neg' : ''}">${brl(linhas[0].saldo)}</b>.`}</p>
-    ${E.titulos.length ? `<section class="bloco"><div class="cab"><h2>Saldo nos próximos 12 meses</h2><button class="link" data-tab="projecoes">Simular cenários</button></div>${grafico(linhas)}</section>` : `<div class="bloco nota"><p>Comece lançando o que a empresa tem a receber e a pagar, ou importe os XMLs das notas. As projeções e os impostos se montam sozinhos a partir daí.</p></div>`}
+    ${passos}${E.titulos.length ? `<section class="bloco"><div class="cab"><h2>Saldo nos próximos 12 meses</h2><button class="link" data-tab="projecoes">Simular cenários</button></div>${grafico(linhas)}</section>` : passos ? '' : `<div class="bloco nota"><p>Comece lançando o que a empresa tem a receber e a pagar, ou importe os XMLs das notas. As projeções e os impostos se montam sozinhos a partir daí.</p></div>`}
     <div class="dois"><section class="bloco"><h2>Precisa da sua atenção</h2>${av.length ? `<ul class="linhas">${av.map(a => `<li><div class="d"><button class="link" ${a.ir === 'atrasadas' ? 'data-act="atrasadas"' : `data-tab="${a.ir}"`}>${a.txt}</button><small>${a.sub}</small></div><span class="tag ${a.cls}">${a.rot}</span></li>`).join('')}</ul>` : '<p class="vazio">Nada pendente. Contas, guias e fechamento estão em dia.</p>'}</section>
     <section class="bloco"><div class="cab"><h2>Resultado de ${nomeMes(mk, { month: 'long' })}</h2><button class="link" data-tab="fechamento">Ver completo</button></div>${tem ? `<ul class="linhas"><li><span>Receita</span><span class="v">${brl(d.receita + d.outras)}</span></li><li><span>Custos e despesas</span><span class="v">${brl(saidas)}</span></li><li><span>Impostos</span><span class="v">${brl(d.impVendas + d.impLucro)}</span></li>
       <li><span><b>Lucro</b>${d.receita ? ` <span class="fraco">margem de ${pct(margem)}</span>` : ''}</span><span class="v ${d.lucro < 0 ? 'neg' : 'pos'}">${brl(d.lucro)}</span></li></ul>` : '<p class="vazio">Sem contas nesta competência.</p>'}</section></div>
@@ -195,12 +195,13 @@
     return `<form id="formEmpresa" class="pagina dono" novalidate><h2 style="margin-bottom:16px">Dados e impostos</h2><div class="campos">${campo('Nome', 'nome', e.nome)}${campo('CNPJ', 'cnpj', cnpjBR(e.cnpj))}${escolha('Regime tributário', 'regime', Object.entries(REGIME), e.regime)}${campo('Início das atividades', 'inicio', g.inicio || '', { tipo: 'month', dica: 'Só se tiver menos de 12 meses' })}</div>
       <div class="campos" data-regime="simples" style="margin-top:16px">${escolha('Produtos', 'anexo_vendas', [['I', 'Comércio (Anexo I)'], ['II', 'Indústria (Anexo II)']], g.anexo_vendas)}${escolha('Serviços', 'anexo_servicos', [['III', 'Anexo III'], ['IV', 'Anexo IV'], ['V', 'Anexo V'], ['R', 'Anexo III ou V, pelo fator R']], g.anexo_servicos)}</div>
       <div class="campos" data-regime="presumido real" style="margin-top:16px">${campo('ISS (%)', 'iss', String(g.iss ?? 5).replace('.', ','), { extra: 'inputmode="decimal"', dica: 'Definido pela prefeitura' })}${campo('Dia do ISS', 'dia_iss', g.dia_iss || 10, { tipo: 'number', extra: 'min="1" max="28"' })}${campo('Dia do ICMS', 'dia_icms', g.dia_icms || 20, { tipo: 'number', extra: 'min="1" max="28"', dica: 'Definido pelo estado' })}</div>
-      <h2 style="margin:40px 0 16px">Folha e caixa</h2><div class="campos">${campo('Salários por mês (bruto)', 'salarios', din(g.salarios), { dinheiro: 1 })}${campo('Pró-labore por mês', 'prolabore', din(g.prolabore), { dinheiro: 1 })}${campo('INSS sobre salários (%)', 'encargos', String(g.encargos ?? 27.8).replace('.', ','), { extra: 'inputmode="decimal"', dica: 'Empresa, RAT e terceiros' })}${campo('Saldo em conta', 'saldo_inicial', din(g.saldo_inicial), { dinheiro: 1 })}${campo('No fim do dia', 'saldo_data', g.saldo_data, { tipo: 'date', extra: `max="${E.hoje}"`, dica: 'O caixa soma as baixas depois dessa data' })}</div>
+      <h2 style="margin:40px 0 16px">Folha e caixa</h2><div class="campos" id="folha">${campo('Salários por mês (bruto)', 'salarios', din(g.salarios), { dinheiro: 1 })}${campo('Pró-labore por mês', 'prolabore', din(g.prolabore), { dinheiro: 1 })}${campo('INSS sobre salários (%)', 'encargos', String(g.encargos ?? 27.8).replace('.', ','), { extra: 'inputmode="decimal"', dica: 'Empresa, RAT e terceiros' })}${campo('Saldo em conta', 'saldo_inicial', din(g.saldo_inicial), { dinheiro: 1 })}${campo('No fim do dia', 'saldo_data', g.saldo_data, { tipo: 'date', extra: `max="${E.hoje}"`, dica: 'O caixa soma as baixas depois dessa data' })}</div>
       <div data-regime="simples"><h2 style="margin:40px 0 6px">Faturamento antes do Finanback</h2><p class="fraco" style="margin-bottom:16px">Preencha os meses que não foram lançados aqui. O valor informado substitui os lançamentos do mês no cálculo da alíquota.</p><div class="meses">${Array.from({ length: 12 }, (_, i) => C.somaMes(atual, i - 12)).map(m => campo(maius(nomeMes(m, { month: 'short', year: '2-digit' })), 'h_' + m, din(g.historico?.[m]), { dinheiro: 1 })).join('')}</div></div>
       <p class="erro" role="alert" hidden></p><div class="botoes"><button class="btn forte">Salvar alterações</button></div></form>
     ${E.eu.papel !== 'dono' ? `<section><h2 style="margin-bottom:12px">${esc(e.nome)}</h2><p>CNPJ ${cnpjBR(e.cnpj)}, ${REGIME[e.regime]}</p><p class="fraco">Só o dono altera os dados da empresa e a equipe.</p></section>` : ''}
     <section class="bloco"><div class="cab"><h2>Equipe</h2><button class="btn menor dono" data-act="convidar">Convidar pessoa</button></div><ul class="linhas">${E.membros.map(m => `<li><div class="d">${esc(m.nome)}${m.user_id === E.eu.id ? ' <span class="fraco">(você)</span>' : ''}<small>${esc(m.email)}</small></div><div class="v">${m.user_id === E.eu.id || E.eu.papel !== 'dono' ? PAPEL[m.papel] : `<select data-papel="${m.user_id}" aria-label="Permissão de ${esc(m.nome)}" style="width:auto">${opcoes(Object.entries(PAPEL), m.papel)}</select> <button class="link perigo" data-act="remover" data-id="${m.user_id}">Remover</button>`}</div></li>`).join('')}
       ${E.convites.map(v => `<li><div class="d">${esc(v.email)}<small>Convite como ${PAPEL[v.papel].toLowerCase()}, vale até ${new Date(v.expira_em).toLocaleDateString('pt-BR')}</small></div><button class="link perigo" data-act="cancelarConvite" data-id="${v.id}">Cancelar</button></li>`).join('')}</ul></section>
+    <section class="bloco"><h2>Tutorial</h2><div class="chips"><button class="btn menor" data-act="verTour">Ver de novo</button>${E.eu.guia.passos_ocultos && E.eu.papel !== 'leitura' ? '<button class="btn menor" data-act="mostrarPassos">Mostrar primeiros passos</button>' : ''}</div></section>
     <section class="bloco"><h2>Histórico de alterações</h2><ul class="linhas">${E.auditoria.map(a => `<li><div class="d">${esc(a.texto)}<small>${esc(a.por)}, ${new Date(a.em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</small></div></li>`).join('')}</ul></section>
     <section class="bloco dono"><h2>Excluir empresa</h2><p class="fraco" style="margin-bottom:14px">Apaga contas, notas, comprovantes, fechamentos e a equipe. Não dá para desfazer.</p><button class="btn perigo" data-act="excluirEmpresa">Excluir empresa</button></section>`;
   };
@@ -208,8 +209,8 @@
 
   // ---------- formulários ----------
   const valorOu = (v, nome) => { if (!String(v ?? '').trim()) return 0; const n = num(v); if (isNaN(n)) throw new Error(`Confira o valor de ${nome}.`); return n; };
-  function formConta(id) {
-    const t = id ? E.titulos.find(x => x.id === id) : null, tipo = t?.tipo || 'pagar', cats = tp => Object.keys(C.CATEGORIAS).filter(k => C.CATEGORIAS[k][0] === tp);
+  function formConta(id, tipoNovo = 'pagar') {
+    const t = id ? E.titulos.find(x => x.id === id) : null, tipo = t?.tipo || tipoNovo, cats = tp => Object.keys(C.CATEGORIAS).filter(k => C.CATEGORIAS[k][0] === tp);
     const centros = [...new Set(E.titulos.map(x => x.centro).filter(Boolean))], contatos = [...new Set(E.titulos.map(x => x.contato).filter(Boolean))], venc = t?.vencimento || E.hoje;
     dialogo(t ? 'Editar conta' : 'Nova conta', `<div class="campos">${escolha('Tipo', 'tipo', [['pagar', 'A pagar'], ['receber', 'A receber']], tipo)}${campo('Valor', 'valor', din(t?.valor), { dinheiro: 1 })}${campo('Descrição', 'descricao', t?.descricao, { todo: 1 })}
       ${escolha('Categoria', 'categoria', cats(tipo), t?.categoria || (tipo === 'pagar' ? 'Outras despesas' : ''))}<label class="c" id="cTributo">Guia<select name="tributo"></select></label>${campo('Cliente ou fornecedor', 'contato', t?.contato, { extra: 'list="lContatos"' })}${campo('Centro de custo', 'centro', t?.centro, { extra: 'list="lCentros"', dica: 'Projeto, filial ou área' })}
@@ -252,6 +253,57 @@
     };
   }
 
+  // ---------- primeiro acesso ----------
+  function primeirosPassos() {
+    if (E.eu.papel === 'leitura' || E.eu.guia.passos_ocultos) return '';
+    const g = E.empresa.config, dono = E.eu.papel === 'dono', tem = f => E.titulos.some(f);
+    const l = [
+      ['Lance o que tem a receber', 'Contratos, vendas e mensalidades. Use "repetir" para os que voltam todo mês', tem(t => t.tipo === 'receber'), 'data-act="conta" data-tipo="receber"', 'Lançar'],
+      ['Lance o que tem a pagar', 'Folha, aluguel, fornecedores. Ou importe os XMLs das compras em Controle', tem(t => t.tipo === 'pagar' && !t.tributo), 'data-act="conta" data-tipo="pagar"', 'Lançar'],
+      dono && ['Informe a folha', E.empresa.regime === 'simples' ? 'E o faturamento dos últimos 12 meses: sem ele, a alíquota do Simples sai errada' : 'Base do FGTS e do INSS da empresa', !!(g.salarios || g.prolabore || Object.keys(g.historico || {}).length), 'data-act="irFolha"', 'Informar'],
+      ['Lance as guias de imposto', 'O app estima pelo regime da empresa e coloca nas contas a pagar', tem(t => t.tributo), 'data-tab="fiscal"', 'Ver guias'],
+      dono && ['Convide o financeiro ou o contador', 'Cada pessoa entra com a própria conta e permissão', E.membros.length + E.convites.length > 1, 'data-act="convidar"', 'Convidar'],
+    ].filter(Boolean), feitos = l.filter(x => x[2]).length;
+    return feitos === l.length ? '' : `<section class="bloco passos" id="passos"><div class="cab"><h2>Primeiros passos</h2><span class="mini fraco">${feitos} de ${l.length} feitos &nbsp;<button class="link" data-act="ocultarPassos">Ocultar</button></span></div><ul class="linhas">${l.map(([t, s, ok, ir, b]) => `<li class="${ok ? 'feito' : ''}"><div class="d">${t}${ok ? '' : `<small>${s}</small>`}</div>${ok ? '<span class="tag ok">Feito</span>' : `<button class="btn menor" ${ir}>${b}</button>`}</li>`).join('')}</ul></section>`;
+  }
+  // [permissões, tela, alvo, título, texto]
+  const PASSOS_TOUR = [
+    ['dfl', 'visao', null, 'Bem-vindo ao Finanback Empresas', 'Em um minuto você conhece as telas. Dá para sair agora e rever depois, na tela Empresa.'],
+    ['dfl', 'visao', '.frase', 'O caixa em uma frase', 'Quanto a empresa tem hoje e com quanto termina o mês, contando tudo o que está marcado. Abaixo aparecem o saldo dos próximos 12 meses e o que precisa de atenção.'],
+    ['df', 'controle', '#acoes [data-act=conta]', 'Contas a pagar e a receber', 'Lance cada conta com vencimento e competência, o mês a que ela pertence. Aluguel, folha e contratos podem se repetir por vários meses de uma vez.'],
+    ['df', 'controle', '#acoes [data-act=xml]', 'Notas viram contas', 'Envie o XML da NF-e de compra ou de venda. O app cria as contas com os vencimentos das parcelas.'],
+    ['l', 'controle', '.filtros', 'Contas a pagar e a receber', 'Filtre por tipo ou por atraso e busque por cliente, fornecedor ou categoria. Os comprovantes anexados podem ser baixados.'],
+    ['dfl', 'projecoes', '.filtros', 'Teste antes de decidir', 'Escolha um cenário ou ajuste receitas e custos. O app mostra se o caixa fica negativo e em que mês.'],
+    ['dfl', 'fiscal', '#tela section', 'Guias de imposto', 'O app estima as guias do mês e os vencimentos pelo regime da empresa. São valores para planejar: a apuração oficial é do contador.'],
+    ['dfl', 'fechamento', '.lado [data-tab=fechamento]', 'Fechamento do mês', 'Quando o mês termina, confira da receita ao lucro e feche. As contas ficam travadas, e só o dono pode reabrir.'],
+    ['d', 'empresa', '#folha', 'Folha e saldo', 'Informe os salários e confira o saldo em conta. No Simples, preencha logo abaixo o faturamento dos últimos 12 meses, que define a alíquota.'],
+    ['d', 'empresa', '[data-act=convidar]', 'Traga a equipe', 'Convide o financeiro para lançar e pagar, e o contador só para consultar. Cada alteração fica no histórico com o nome de quem fez.'],
+    ['df', 'visao', '#passos', 'Comece por aqui', 'Esta lista acompanha você até a empresa estar pronta. Comece pelo que tem a receber.'],
+  ];
+  function abrirTour() {
+    if ($('#dlg').open || $('#tour').open) return;
+    TOUR = PASSOS_TOUR.filter(p => p[0].includes(E.eu.papel[0]) && (p[2] !== '#passos' || primeirosPassos())); $('#tour').showModal(); passoTour(0);
+  }
+  function passoTour(i) {
+    const [, tela, sel, titulo, texto] = TOUR[(tourI = i)], ult = i === TOUR.length - 1; if (tab !== tela) ir(tela);
+    $('#tourPasso').textContent = i ? `${i} de ${TOUR.length - 1}` : ''; $('#tourTitulo').textContent = titulo; $('#tourTexto').textContent = texto;
+    $('[data-act=tourVoltar]').hidden = !i; $('[data-act=tourPular]').hidden = ult; $('[data-act=tourPular]').textContent = i ? 'Sair do tutorial' : 'Agora não'; $('[data-act=tourProx]').textContent = !i ? 'Começar' : ult ? 'Concluir' : 'Próximo';
+    const alvo = sel && $(sel);
+    if (alvo && !alvo.closest('.lado')) { const r = alvo.getBoundingClientRect(); scrollBy(0, r.top - (innerWidth <= 820 ? 120 : Math.max(24, (innerHeight - r.height - 260) / 2))); }
+    focarTour(); $('.balao').focus({ preventScroll: true });
+  }
+  function focarTour() {
+    if (!$('#tour').open) return;
+    const sel = TOUR[tourI][2], alvo = sel && $(sel), f = $('.foco'), b = $('.balao'); $('#tour').classList.toggle('solto', !alvo); f.style.cssText = b.style.cssText = ''; if (!alvo) return;
+    const r = alvo.getBoundingClientRect(), base = innerWidth <= 820 ? innerHeight - b.offsetHeight - 24 : innerHeight - 12, y = r.top - 8, h = Math.min(r.height + 16, base - y), px = v => v + 'px';
+    Object.assign(f.style, { left: px(r.left - 8), top: px(y), width: px(r.width + 16), height: px(h) });
+    let top = y + h + 14; if (top + b.offsetHeight > innerHeight - 12) top = Math.max(12, Math.min(y - b.offsetHeight - 14, innerHeight - b.offsetHeight - 12));
+    b.style.top = px(top); b.style.left = px(Math.max(12, Math.min(innerWidth - b.offsetWidth - 12, r.left - 8)));
+  }
+  function fecharTour() { $('#tour').close(); ir('visao'); if (!E.eu.guia.tour) enviar('guia', { tour: true }).catch(e => avisar(e.message, true)); }
+  $('#tour').addEventListener('cancel', e => { e.preventDefault(); fecharTour(); });
+  addEventListener('resize', focarTour);
+
   // ---------- ações ----------
   const T = id => E.titulos.find(t => t.id === id);
   const ACOES = {
@@ -259,7 +311,7 @@
     filtro: b => { filtro = b.dataset.f; desenhar(); },
     atrasadas: () => { filtro = 'atrasadas'; ir('controle'); },
     cenario: b => { [, varR, varD] = CENARIOS[b.dataset.i]; desenhar(); },
-    conta: b => formConta(b.dataset.id), xml: formXML, fecharDlg: () => $('#dlg').close(),
+    conta: b => formConta(b.dataset.id, b.dataset.tipo), xml: formXML, fecharDlg: () => $('#dlg').close(),
     baixar: b => { const t = T(b.dataset.id), r = t.tipo === 'receber'; dialogo(`${r ? 'Receber' : 'Pagar'} ${t.descricao}`, `<div class="campos">${campo('Data', 'pago_em', E.hoje, { tipo: 'date', extra: `max="${E.hoje}"` })}${campo('Valor', 'valor_pago', din(t.valor), { dinheiro: 1, dica: 'Ajuste se houve juros ou desconto' })}</div>`, r ? 'Confirmar recebimento' : 'Confirmar pagamento', async d => { await enviar('baixar', { id: t.id, pago_em: d.pago_em, valor_pago: valorOu(d.valor_pago, 'valor') }); return r ? 'Recebimento confirmado' : 'Pagamento confirmado'; }); },
     desfazer: b => direto(b, 'baixar', { id: b.dataset.id, desfazer: true }, 'Baixa desfeita'),
     excluir: b => { const t = T(b.dataset.id); dialogo('Excluir conta', `<p>${esc(t.descricao)}, ${brl(t.valor)}. Não dá para desfazer.</p>${t.grupo_id ? '<p style="margin-top:14px"><label><input type="checkbox" name="seguintes" value="1"> Excluir também os próximos meses em aberto</label></p>' : ''}`, 'Excluir conta', async d => { await enviar('excluirTitulo', { id: t.id, seguintes: !!d.seguintes }); return 'Conta excluída'; }); },
@@ -276,6 +328,10 @@
     remover: b => { const m = E.membros.find(x => x.user_id === b.dataset.id); confirmar(`Remover ${m.nome}?`, 'A pessoa perde o acesso à empresa na hora.', 'Remover', async () => { await enviar('removerMembro', { user_id: m.user_id }); return 'Pessoa removida'; }); },
     excluirEmpresa: () => dialogo('Excluir empresa', `<p style="margin-bottom:16px">Tudo será apagado para sempre. Para confirmar, digite <b>${esc(E.empresa.nome)}</b>.</p>${campo('Nome da empresa', 'nome')}`, 'Excluir para sempre', async d => { await enviar('excluirEmpresa', d); return 'Empresa excluída'; }),
     aceitar: async b => { if (await direto(b, 'aceitarConvite', { token: new URLSearchParams(location.search).get('convite') }, 'Você entrou na equipe')) history.replaceState(null, '', '/empresa'); },
+    irFolha: () => { ir('empresa'); $('#formEmpresa').salarios.focus(); },
+    ocultarPassos: b => direto(b, 'guia', { passos_ocultos: true }, 'Primeiros passos ocultos. Para rever, abra a tela Empresa'),
+    mostrarPassos: async b => { if (await direto(b, 'guia', { passos_ocultos: false }, 'Primeiros passos de volta na Visão')) ir('visao'); },
+    verTour: () => abrirTour(), tourPular: () => fecharTour(), tourVoltar: () => passoTour(tourI - 1), tourProx: () => (tourI === TOUR.length - 1 ? fecharTour() : passoTour(tourI + 1)),
     sair: async () => { await http('/api/auth', { acao: 'sair' }).catch(() => {}); location.replace('/'); },
   };
   async function direto(b, acao, dados, msg) { b.setAttribute('aria-busy', 'true'); try { await enviar(acao, dados); avisar(msg); return true; } catch (e) { avisar(e.message, true); } finally { b.removeAttribute('aria-busy'); } }

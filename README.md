@@ -2,7 +2,7 @@
 
 Controle de gastos pessoais: projeção mensal de quanto você pode gastar, cartões de crédito e faturas, importação de extrato (OFX/CSV) com categorização automática, objetivos de economia (reserva ou compra, com preço médio pesquisado na web), metas de gasto comparadas com o extrato e dicas.
 
-Inclui o **Finanback Empresas** (`/empresa`): contas a pagar e receber, centros de custo, projeção de caixa, fechamento com DRE, guias de imposto e importação de NF-e, com equipe e permissões.
+Inclui o **Finanback Empresas** (`/empresa`): contas a pagar e receber, centros de custo, projeção de caixa, fechamento com DRE, guias de imposto e importação de NF-e, com equipe, permissões e tutorial de primeiro acesso.
 
 ## Estrutura
 

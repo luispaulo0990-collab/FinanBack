@@ -102,6 +102,8 @@ test('API: permissões, trava do mês, notas, convites e isolamento', async () =
   let { estado } = await executar(bia, 'salvarTitulo', conta);
   assert.deepEqual(estado.titulos.map(x => x.vencimento), ['2026-01-31', '2026-02-28', '2026-03-31']);
   await assert.rejects(executar(leo, 'salvarTitulo', conta), /só de leitura/);
+  const g = (await executar(leo, 'guia', { tour: true, papel: 'dono' })).estado.eu; // só leitura também guarda o tutorial
+  assert.deepEqual([g.guia, g.papel, (await carregar(bia)).eu.guia], [{ tour: true }, 'leitura', {}]);
   await assert.rejects(executar(bia, 'salvarEmpresa', dados), /Só o dono/);
   await assert.rejects(executar(bia, 'salvarTitulo', { ...conta, categoria: 'Frete e logística' }), /não combina/);
   const jan = estado.titulos[0];
